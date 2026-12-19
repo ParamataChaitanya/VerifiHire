@@ -1,0 +1,17 @@
+[server]
+port=8504
+address="127.0.0.1"
+maxUploadSize=5
+[browser]
+gatherUsageStats=false
+[theme]
+base="dark"
+primaryColor="#438aff"
+backgroundColor="#030817"
+secondaryBackgroundColor="#101f3c"
+textColor="#f3f3f3"
+borderColor="#2a4065"
+showWidgetBorder=true
+baseRadius="12px"
+buttonRadius="20px"
+headingFontSizes=["34px","24px","20px","16px","14px","12px"]

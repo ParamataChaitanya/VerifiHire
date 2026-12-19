@@ -1,0 +1,16 @@
+[run]
+source = .
+omit =
+    tests/*
+    */.venv/*
+    demo.py
+    check.py
+    launch.py
+    train*.py
+    refine.py
+    genuine_india.py
+    india_examples.py
+    benchmark.py
+    tools/*
+[report]
+show_missing = True

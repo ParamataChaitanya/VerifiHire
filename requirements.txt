@@ -1,0 +1,8 @@
+pandas>=2
+scikit-learn==1.8.0
+matplotlib>=3.7
+numpy>=1.24
+joblib>=1.3
+-r requirements/requirements-api.txt
+streamlit==1.66.1
+argon2-cffi>=23.1

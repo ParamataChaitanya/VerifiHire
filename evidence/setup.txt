@@ -1,0 +1,4 @@
+New isolated Windows virtual environment and empty HF_HOME. No pre-installed speech weights.
+Local speech model loaded successfully.
+INFO:     Application startup complete.
+API and Streamlit are ready.

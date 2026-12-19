@@ -1,0 +1,192 @@
+{
+  "source_sha256": "59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60",
+  "criterion": "Cleaned posting matches a source row with location beginning IN, and historical source flag.",
+  "train": {
+    "rows": 10052,
+    "india_historical": 147,
+    "india_fraud": 1,
+    "synthetic": 1296
+  },
+  "validation": {
+    "rows": 3109,
+    "india_historical": 48,
+    "india_fraud": 1,
+    "synthetic": 192
+  },
+  "test": {
+    "rows": 3157,
+    "india_historical": 59,
+    "india_fraud": 1,
+    "synthetic": 240
+  },
+  "fit": {
+    "slope": 1.010160062685789,
+    "cutoff": 0.565277572305193,
+    "oof_logloss_before": 0.04753072956736301,
+    "oof_logloss_after": 0.04752718904534693,
+    "estimator_sha256": "bc8119447aa71b97e1b1d6f8777e62d73346a5679681bc0fb418c483d69c4144"
+  },
+  "pooled": {
+    "threshold": 0.565277572305193,
+    "precision": 0.9030837004405287,
+    "recall": 0.8401639344262295,
+    "f1": 0.8704883227176221,
+    "f2": 0.8520365752285952,
+    "roc_auc": 0.9879736399295413,
+    "average_precision": 0.9194159727746036,
+    "confusion_matrix": [
+      [
+        2891,
+        22
+      ],
+      [
+        39,
+        205
+      ]
+    ],
+    "brier": 0.016935406668688466,
+    "brier_prior": 0.016940190246696404
+  },
+  "historical_india": {
+    "threshold": 0.565277572305193,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "roc_auc": 0.8275862068965517,
+    "average_precision": 0.09090909090909091,
+    "confusion_matrix": [
+      [
+        58,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "brier": 0.0178048031224833,
+    "brier_prior": 0.01782996609782847
+  },
+  "historical": {
+    "threshold": 0.565277572305193,
+    "precision": 0.8958333333333334,
+    "recall": 0.6935483870967742,
+    "f1": 0.7818181818181819,
+    "f2": 0.7263513513513513,
+    "roc_auc": 0.9834378573161013,
+    "average_precision": 0.8474351244455212,
+    "confusion_matrix": [
+      [
+        2783,
+        10
+      ],
+      [
+        38,
+        86
+      ]
+    ],
+    "brier": 0.013914454141466172,
+    "brier_prior": 0.013913638236133561
+  },
+  "synthetic_india": {
+    "threshold": 0.565277572305193,
+    "precision": 0.9083969465648855,
+    "recall": 0.9916666666666667,
+    "f1": 0.9482071713147411,
+    "f2": 0.9738134206219312,
+    "roc_auc": 0.9968750000000001,
+    "average_precision": 0.9967546438274372,
+    "confusion_matrix": [
+      [
+        108,
+        12
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "brier": 0.05365256717663615,
+    "brier_prior": 0.053725407808412236
+  },
+  "calibration_bins": [
+    {
+      "low": 0.0,
+      "high": 0.1,
+      "n": 2781,
+      "mean": 0.0034984946289853608,
+      "observed": 0.005393743257820928
+    },
+    {
+      "low": 0.1,
+      "high": 0.2,
+      "n": 50,
+      "mean": 0.14393220529544745,
+      "observed": 0.1
+    },
+    {
+      "low": 0.2,
+      "high": 0.3,
+      "n": 41,
+      "mean": 0.24352754258123577,
+      "observed": 0.1951219512195122
+    },
+    {
+      "low": 0.3,
+      "high": 0.4,
+      "n": 29,
+      "mean": 0.3431373903181292,
+      "observed": 0.13793103448275862
+    },
+    {
+      "low": 0.4,
+      "high": 0.5,
+      "n": 17,
+      "mean": 0.4555558065727505,
+      "observed": 0.17647058823529413
+    },
+    {
+      "low": 0.5,
+      "high": 0.6,
+      "n": 16,
+      "mean": 0.5552331239668508,
+      "observed": 0.375
+    },
+    {
+      "low": 0.6,
+      "high": 0.7,
+      "n": 12,
+      "mean": 0.6518699061203305,
+      "observed": 0.5833333333333334
+    },
+    {
+      "low": 0.7,
+      "high": 0.8,
+      "n": 12,
+      "mean": 0.7557643593392601,
+      "observed": 0.5
+    },
+    {
+      "low": 0.8,
+      "high": 0.9,
+      "n": 12,
+      "mean": 0.8595343742111382,
+      "observed": 0.6666666666666666
+    },
+    {
+      "low": 0.9,
+      "high": 1.0,
+      "n": 187,
+      "mean": 0.9845305720518109,
+      "observed": 0.9732620320855615
+    },
+    {
+      "low": 0.75,
+      "high": 0.85,
+      "n": 10,
+      "mean": 0.8022982360709774,
+      "observed": 0.3
+    }
+  ]
+}

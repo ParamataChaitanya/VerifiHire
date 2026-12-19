@@ -1,0 +1,108 @@
+{
+  "medium": 30,
+  "high": 65,
+  "ml_weight": 0.55,
+  "monthly_inr": 150000,
+  "rules": {
+    "payment": [
+      65,
+      "An upfront payment appears to be required.",
+      "Do not pay. Confirm the requirement through an independently located company contact."
+    ],
+    "sensitive": [
+      32,
+      "The message asks for identity or banking information before verification.",
+      "Withhold sensitive information until you verify the recruiter and onboarding process."
+    ],
+    "urgency": [
+      12,
+      "The message pressures you to act quickly.",
+      "Take time to verify the deadline independently."
+    ],
+    "free_email": [
+      6,
+      "The contact uses a personal email provider.",
+      "Ask for confirmation from a company address."
+    ],
+    "mismatch": [
+      24,
+      "The contact and website domains differ.",
+      "Confirm whether the company uses this recruiting agency."
+    ],
+    "chat_only": [
+      14,
+      "The recruiter limits contact to a messaging app.",
+      "Request an official email or interview."
+    ],
+    "vague": [
+      5,
+      "This short excerpt gives little detail about the role.",
+      "Request a written job description."
+    ],
+    "missing_company": [
+      5,
+      "No company name or website was supplied in the optional fields.",
+      "Confirm the employer\u2019s registered name."
+    ],
+    "pay": [
+      14,
+      "The stated monthly internship stipend exceeds the configured INR threshold.",
+      "Confirm the amount, currency and pay period in writing."
+    ],
+    "spelling": [
+      4,
+      "Several common misspellings appear in the message.",
+      "Check the original wording for transcription errors."
+    ],
+    "recent_domain": [
+      5,
+      "The domain is recent, which can also occur with legitimate startups.",
+      "Check independent company records."
+    ],
+    "malicious_url": [
+      65,
+      "A reputation check flagged a submitted link.",
+      "Avoid opening the link and locate the official careers page independently."
+    ],
+    "lookalike": [
+      25,
+      "The domain resembles another company\u2019s domain.",
+      "Compare the address with the official website character by character."
+    ],
+    "http_url": [
+      6,
+      "The address uses unencrypted HTTP.",
+      "Locate the careers page independently."
+    ],
+    "userinfo": [
+      18,
+      "The address contains user information before the host.",
+      "Locate the careers page independently."
+    ],
+    "ip_url": [
+      12,
+      "The address uses an IP instead of a domain.",
+      "Locate the careers page independently."
+    ],
+    "complex_host": [
+      6,
+      "The address contains many labels or hyphens.",
+      "Locate the careers page independently."
+    ],
+    "short_url": [
+      10,
+      "A short link obscures the destination.",
+      "Locate the careers page independently."
+    ],
+    "tld": [
+      2,
+      "The suffix is on a provisional watchlist.",
+      "Locate the careers page independently."
+    ],
+    "path": [
+      5,
+      "The path mentions payment or registration.",
+      "Locate the careers page independently."
+    ]
+  }
+}

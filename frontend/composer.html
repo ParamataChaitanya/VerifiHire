@@ -1,0 +1,34 @@
+<div id="editor">
+  <div id="file" hidden><span id="filename"></span><button id="remove" aria-label="Remove attachment" title="Remove attachment"></button></div>
+  <div id="notice" role="status" hidden></div>
+  <label id="permission" hidden><input type="checkbox" id="consent"> I have permission to transcribe this recording locally.</label>
+  <button id="extract" hidden>Transcribe recording</button>
+  <textarea rows="1" id="message" maxlength="30000" placeholder="Paste an offer, email or link…" aria-label="Offer, email or link"></textarea>
+  <label id="review" hidden><input id="checked" type="checkbox"> I reviewed the extracted text</label>
+  <div id="bar">
+    <button id="plus" aria-label="Add attachment" title="Add attachment" aria-expanded="false"></button>
+    <button id="tools" aria-expanded="false">Tools</button>
+    <span id="hint"></span>
+    <button id="mic" aria-label="Upload a voice recording" title="Upload a recording · live recording unavailable"></button>
+    <button id="send" disabled title="Assess risk" aria-label="Assess risk"></button>
+  </div>
+  <div id="attachments" popover="auto" class="panel">
+    <button data-kind="document">Upload Document</button>
+    <button data-kind="image">Upload Image</button>
+    <button data-kind="video">Upload Video</button>
+    <button data-kind="audio">Upload Audio</button>
+  </div>
+  <div id="options" popover="auto" class="panel">
+    <strong>Analysis tools</strong>
+    <label><input type="checkbox" id="url"> Check a link only</label>
+    <label><input type="checkbox" id="live"> Run live domain checks</label>
+    <small>Google Public DNS receives the host and email domain. NIXI receives .in registration domains. Verisign receives the .com or .net registration domain.</small>
+    <details><summary>Employer details</summary>
+      <input id="company" aria-label="Company name" placeholder="Company name" maxlength="180">
+      <input id="email" type="email" aria-label="Recruiter email" placeholder="Recruiter email">
+      <input id="website" type="url" aria-label="Employer website" placeholder="Website including https://">
+      <input id="salary" type="number" min="1" aria-label="Monthly pay in INR" placeholder="Monthly pay in INR">
+    </details>
+    <button id="done">Done</button>
+  </div>
+</div>

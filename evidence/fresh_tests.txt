@@ -1,0 +1,53 @@
+test_indian_domains (tests.test_acceptance.Requirements.test_indian_domains) ... ok
+test_log_translations (tests.test_acceptance.Requirements.test_log_translations) ... ok
+test_probability_and_threshold (tests.test_acceptance.Requirements.test_probability_and_threshold) ... ok
+test_conflict (tests.test_analyze.RuleTests.test_conflict) ... ok
+test_contact (tests.test_analyze.RuleTests.test_contact) ... ok
+test_context (tests.test_analyze.RuleTests.test_context) ... ok
+test_demand (tests.test_analyze.RuleTests.test_demand) ... ok
+test_medium (tests.test_analyze.RuleTests.test_medium) ... ok
+test_mixed (tests.test_analyze.RuleTests.test_mixed) ... ok
+test_override (tests.test_analyze.RuleTests.test_override) ... ok
+test_salary (tests.test_analyze.RuleTests.test_salary) ... ok
+test_sparse (tests.test_analyze.RuleTests.test_sparse) ... ok
+test_audio (tests.test_api.ApiTests.test_audio) ... ok
+test_extract (tests.test_api.ApiTests.test_extract) ... ok
+test_fields (tests.test_api.ApiTests.test_fields) ... ok
+test_health (tests.test_api.ApiTests.test_health) ... ok
+test_invalid (tests.test_api.ApiTests.test_invalid) ... ok
+test_payment (tests.test_api.ApiTests.test_payment) ... ok
+test_real (tests.test_audio.AudioTests.test_real) ... ok
+test_reject (tests.test_audio.AudioTests.test_reject) ... ok
+test_silence_and_duration (tests.test_audio.AudioTests.test_silence_and_duration) ... ok
+test_text_equivalence (tests.test_audio.AudioTests.test_text_equivalence) ... ok
+ok
+ok
+ok
+ok
+test_confidence (tests.test_image.Images.test_confidence) ... ok
+test_local (tests.test_image.Images.test_local) ... ok
+test_reject (tests.test_image.Images.test_reject) ... ok
+test_fail_open (tests.test_link.LinkTests.test_fail_open) ... ok
+test_link (tests.test_link.LinkTests.test_link) ... ok
+test_mail_cache (tests.test_link.LinkTests.test_mail_cache) ... ok
+test_private (tests.test_link.LinkTests.test_private) ... ok
+test_rate (tests.test_link.LinkTests.test_rate) ... ok
+test_stream (tests.test_link.LinkTests.test_stream) ... ok
+test_alerts (tests.test_phase2.PhaseTwo.test_alerts) ... ok
+test_community (tests.test_phase2.PhaseTwo.test_community) ... ok
+test_explain (tests.test_phase2.PhaseTwo.test_explain) ... ok
+test_limit (tests.test_phase2.PhaseTwo.test_limit) ... ok
+test_bad_label (tests.test_prepare.Checks.test_bad_label) ... ok
+test_near (tests.test_prepare.Checks.test_near) ... ok
+test_split (tests.test_prepare.Checks.test_split) ... ok
+test_accounts (tests.test_signin.Authentication.test_accounts) ... ok
+ok
+ok
+test_holdout (tests.test_train.TrainingTests.test_holdout) ... ok
+test_metrics (tests.test_train.TrainingTests.test_metrics) ... ok
+test_preference (tests.test_train.TrainingTests.test_preference) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 20.141s
+
+OK

@@ -1,0 +1,9 @@
+ authenticated check, MCA match, SHAP Low 10/100
+SHAP {"model":10,"rules":0}
+MCA PASS Historical registration L85110KA1981PLC013115. Recru
+Translated extension results verified
+link translated and rendered
+image translated and rendered
+Verified automatic capture on a controlled local page.
+
+NIXI RDAP integration returned PASS for registry.in on 19 December 2026. The response had a registration event.

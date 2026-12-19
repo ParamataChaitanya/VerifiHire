@@ -1,0 +1,7 @@
+.scene,#sky{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;pointer-events:none}
+.scene{background:radial-gradient(circle 320px at var(--x,-500px) var(--y,0px),#1765e42e,transparent)}
+#orb{position:absolute;width:clamp(420px,57vw,920px);left:-20vw;top:58%;opacity:.44;mask-image:radial-gradient(circle,#000 15%,#000b 48%,transparent 72%);transform:translateY(-50%);animation:spin 110s linear infinite;transition:translate .6s}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:850px){#orb{left:-220px;opacity:.26;top:35%}}
+@media(prefers-reduced-motion:reduce){#orb{animation:none;transition:none}}
+@media(max-width:700px){#sky{opacity:.5}}

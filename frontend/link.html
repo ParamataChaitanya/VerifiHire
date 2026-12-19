@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>VerifiHire · Link review</title>
+<style>
+body{font:17px/1.55 system-ui;color:#152f36;background:#edf5f3;margin:6vh auto;width:min(90%,740px)}
+header{font-weight:bold;color:#09655b}form,article{background:white;border-radius:18px;padding:24px;margin:16px 0}
+input[type=url],input[type=email]{width:100%;padding:12px;box-sizing:border-box;border:1px solid #729d96;border-radius:8px;font:inherit;margin:6px 0 16px}
+button{display:block;background:#08685b;color:white;font:bold 16px system-ui;border:0;border-radius:10px;margin-top:18px;padding:14px 22px;cursor:pointer}
+button:disabled{opacity:.5}small{display:block}p{overflow-wrap:anywhere}
+</style>
+<select aria-label="Language" id="language"><option>English</option><option>తెలుగు</option><option>हिन्दी</option></select><form id="session"><label>Username <input id="account" autocomplete="username" required></label><label>Password <input type="password" id="secret" autocomplete="current-password" required></label><button>Sign in</button><output id="state"></output></form>
+<header>VerifiHire / Local review</header><h1>Check an offer link</h1>
+<form id=f autocomplete=off>
+<label>Offer address<input id=url type=url placeholder="https://example.org/jobs" required></label>
+<label>Recruiter email (optional)<input id=email type=email></label>
+<label><input type=checkbox id=live> Run live domain checks</label>
+<small>Google Public DNS receives the hostname and email domain. NIXI receives .in registration domains. Verisign receives the registration domain for .com or .net. No offer text, full email, path or query is sent. The page is never opened.</small>
+<button id=run>Check link</button></form>
+<article id=output hidden aria-live=polite></article>
+<script>
+let bearer='';
+document.querySelector('#session').onsubmit=async e=>{
+ e.preventDefault();
+ const pass=document.querySelector('#secret');
+ const body=JSON.stringify({username:document.querySelector('#account').value,password:pass.value});
+ pass.value='';
+ const r=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body});
+ bearer=r.ok?(await r.json()).token:'';
+ document.querySelector('#state').textContent=bearer?tr('Signed in','లాగిన్ అయింది','साइन इन सफल'):tr('Sign in failed','లాగిన్ విఫలమైంది','साइन इन विफल');
+};
+function signed(url,options){options.headers.Authorization='Bearer '+bearer;return fetch(url,options)}
+
+const el=id=>document.getElementById(id), out=el('output');
+function line(tag,text){let n=document.createElement(tag);n.textContent=text;out.append(n)}
+el('f').onsubmit=async e=>{
+ e.preventDefault();out.hidden=false;out.replaceChildren();el('run').disabled=true;
+ const live=el('live').checked;
+ line('strong',tr(live?'Checking domain records…':'Local URL inspection','తనిఖీ జరుగుతోంది…','जाँच जारी है…'));
+ try{
+ const r=await signed('/analyze/link/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:el('url').value,contact_email:el('email').value||null,live})});
+ if(!r.ok)throw Error('Use an HTTP or HTTPS URL without credentials and a valid email.');
+ const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
+ while(true){
+ const {done,value}=await reader.read();if(done)break;buf+=value;
+ const records=buf.split('\n\n');buf=records.pop();
+ for(const entry of records){
+ const d=JSON.parse(entry.split('data: ')[1]);
+ if(d.check_name){
+ line('p',tr(d.status+' · '+d.explanation,'డొమైన్ పరిశీలన','डोमेन समीक्षा'));line('small',d.source+' · '+new Date(d.timestamp).toLocaleTimeString()+(d.cached?' · cached':''));
+ }else{
+ out.firstChild.textContent='Checks complete';
+ line('h2',d.risk_level+(d.risk_score===null?'':' · '+d.risk_score+'/100'));
+ line('p',d.explanation);for(const action of d.recommended_actions)line('p','• '+action);
+ line('p','SHAP '+JSON.stringify(d.shap_points));line('small',d.warnings.join(' '));line('p',d.disclaimer);translatedReport(d,out);
+ }
+ }
+ }
+ }catch(err){out.firstChild.textContent=failure(err)}
+ finally{el('run').disabled=false}
+};
+</script><p><a href="https://cybercrime.gov.in/Webform/Index.aspx">Report cybercrime</a> · <a href="https://cybercrime.gov.in/Webform/cyber_suspect.aspx">Report suspect identifiers</a></p><script src="/helper.js"></script></html>
