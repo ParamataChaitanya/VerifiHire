@@ -2,7 +2,7 @@ export default function({parentElement:root,data,setTriggerValue}){
  const $=selector=>root.querySelector(selector),dlg=$('dialog');
  const info={
  how:['How it works','Paste a message or link, or upload a screenshot or recording. Review extracted words before scoring. VerifiHire combines a text classifier with rules for payment demands, sensitive information and other warning signs.'],
- privacy:['Your privacy','Accounts are stored on this computer. Offer analysis runs on this machine. Optional live checks share domain names with Google Public DNS, NIXI and Verisign. Clear your session or sign out when finished.'],
+ privacy:['Your privacy','Accounts are stored on this computer. Offer analysis runs on this machine. Optional live checks share domain names with Google Public DNS, NIXI and Verisign / Who-Dat. Clear your session or sign out when finished.'],
  about:['About VerifiHire','VerifiHire helps students and graduates assess job and internship offers. A risk score is a prompt to investigate. It cannot prove fraud or establish legitimacy.'],
  };
  function show(key){$('dialog h2').textContent=info[key][0];$('dialog p').textContent=info[key][1];dlg.showModal()}

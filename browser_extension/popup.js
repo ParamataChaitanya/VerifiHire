@@ -4,7 +4,7 @@ function labels(){
  for(const [id,...words] of [['user','Local username','పేరు','नाम'],['pw','Password','పాస్‌వర్డ్','पासवर्ड'],['org','Company legal name','సంస్థ పేరు','कंपनी का नाम'],['text','Review selected or visible words','పదాలు సరిచూడండి','शब्द जाँचें']]){
  const e=$('#'+id);e.placeholder=t(...words);e.setAttribute('aria-label',e.placeholder)}
  $('button').textContent=t('Check locally','తనిఖీ చేయండి','जाँचें');
- $('span').textContent=t('Send domains to Google DNS and NIXI or Verisign','Google DNS, NIXI లేదా Verisign తో డొమైన్ పంచుకోండి','Google DNS और NIXI या Verisign को डोमेन दें');
+ $('span').textContent=t('Send domains to Google DNS and NIXI or Verisign / Who-Dat','Google DNS, NIXI లేదా Verisign / Who-Dat తో డొమైన్ పంచుకోండి','Google DNS और NIXI या Verisign / Who-Dat को डोमेन दें');
  $('a').textContent=t('Report cybercrime','ఫిర్యాదు','रिपोर्ट करें');
 }
 $('#lang').onchange=labels;labels();

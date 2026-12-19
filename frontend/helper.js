@@ -27,7 +27,7 @@ if(lang.selectedIndex>0){
   for(const row of texts)n.nodeValue=n.nodeValue.replace(row[0],tr(...row))
  }
  const privacy=document.querySelector('#f small')
- if(privacy)privacy.textContent=tr('','డొమైన్ పేర్లు మాత్రమే Google DNS, NIXI, Verisign కు పంపుతాం.','केवल डोमेन नाम Google DNS और Verisign को भेजे जाते हैं।')
+ if(privacy)privacy.textContent=tr('','డొమైన్ పేర్లు మాత్రమే Google DNS, NIXI, Verisign / Who-Dat కు పంపుతాం.','केवल डोमेन नाम Google DNS और Verisign / Who-Dat को भेजे जाते हैं।')
  document.title=tr('VerifiHire','వెరిఫైహైర్ తనిఖీ','वेरिफ़ाईहायर जाँच')
  const file=document.querySelector('#file')
  if(file)file.setAttribute('aria-label',tr('Choose screenshot','చిత్రం ఎంచుకోండి','चित्र चुनें'))

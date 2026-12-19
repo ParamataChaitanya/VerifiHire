@@ -67,7 +67,7 @@ async def health():
 import asyncio
 import json
 from fastapi.responses import StreamingResponse, HTMLResponse
-from verification import LinkAdapter, LinkRequest, inspect_urls, verify, result
+from verification import LinkAdapter, LinkRequest, inspect_urls, verify, result, email_comparison
 
 
 async def score(item, checks):
@@ -85,6 +85,9 @@ async def score(item, checks):
 
 async def events(item, live):
     local = inspect_urls(item.extracted_urls)
+    comparison = email_comparison(item)
+    if comparison:
+        local.append(comparison)
     if item.company_name:
         from registry import check
         local.append(check(item.company_name))
@@ -98,7 +101,7 @@ async def events(item, live):
     remote = []
     if live:
         try:
-            async with asyncio.timeout(1.9):
+            async with asyncio.timeout(11):  # Two bounded five-second provider windows plus client setup.
                 async for evidence in verify(item):
                     remote.append(evidence)
                     yield "check", evidence

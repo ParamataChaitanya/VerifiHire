@@ -12,7 +12,7 @@ EMAIL = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
 class TextRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=30000)
-    live: bool = Field(False, strict=True, description="Send first host and contact domain to Google Public DNS and .com/.net registration domain to Verisign RDAP.")
+    live: bool = Field(False, strict=True, description="Send first host and contact domain to Google Public DNS and registration domain to NIXI or Verisign RDAP, with Who-Dat (who-dat.as93.net) as fallback.")
     company_name: str | None = Field(None, max_length=180)
     contact_email: str | None = Field(None, max_length=254, pattern="^"+EMAIL+"$")
     website: HttpUrl | None = None

@@ -13,7 +13,7 @@ button:disabled{opacity:.5}small{display:block}p{overflow-wrap:anywhere}
 <label>Offer address<input id=url type=url placeholder="https://example.org/jobs" required></label>
 <label>Recruiter email (optional)<input id=email type=email></label>
 <label><input type=checkbox id=live> Run live domain checks</label>
-<small>Google Public DNS receives the hostname and email domain. NIXI receives .in registration domains. Verisign receives the registration domain for .com or .net. No offer text, full email, path or query is sent. The page is never opened.</small>
+<small>Google Public DNS receives the hostname and email domain. NIXI receives .in registration domains. If RDAP fails, Who-Dat (who-dat.as93.net) receives the registration domain. Verisign receives the registration domain for .com or .net. No offer text, full email, path or query is sent. The page is never opened.</small>
 <button id=run>Check link</button></form>
 <article id=output hidden aria-live=polite></article>
 <script>

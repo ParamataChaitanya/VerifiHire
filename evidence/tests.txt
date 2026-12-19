@@ -24,6 +24,12 @@ ok
 ok
 ok
 ok
+test_calendar (tests.test_domain_review.DomainReview.test_calendar) ... ok
+test_email_and_no_network (tests.test_domain_review.DomainReview.test_email_and_no_network) ... ok
+test_fallback (tests.test_domain_review.DomainReview.test_fallback) ... ok
+test_retry (tests.test_domain_review.DomainReview.test_retry) ... ok
+test_slow_registration (tests.test_domain_review.DomainReview.test_slow_registration) ... ok
+test_wrong_domain_not_cached (tests.test_domain_review.DomainReview.test_wrong_domain_not_cached) ... ok
 test_confidence (tests.test_image.Images.test_confidence) ... ok
 test_local (tests.test_image.Images.test_local) ... ok
 test_reject (tests.test_image.Images.test_reject) ... ok
@@ -39,7 +45,8 @@ test_explain (tests.test_phase2.PhaseTwo.test_explain) ... ok
 test_limit (tests.test_phase2.PhaseTwo.test_limit) ... ok
 test_bad_label (tests.test_prepare.Checks.test_bad_label) ... ok
 test_near (tests.test_prepare.Checks.test_near) ... ok
-test_split (tests.test_prepare.Checks.test_split) ... ok
+test_split (tests.test_prepare.Checks.test_split) ... Matplotlib is building the font cache; this may take a moment.
+ok
 test_decisions_and_rank (tests.test_reliability.ReliabilityTests.test_decisions_and_rank) ... ok
 test_exact_shap_across_knots (tests.test_reliability.ReliabilityTests.test_exact_shap_across_knots) ... ok
 test_runtime_matches_fitting_transform (tests.test_reliability.ReliabilityTests.test_runtime_matches_fitting_transform) ... ok
@@ -51,6 +58,6 @@ test_metrics (tests.test_train.TrainingTests.test_metrics) ... ok
 test_preference (tests.test_train.TrainingTests.test_preference) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 24.464s
+Ran 57 tests in 96.344s
 
 OK

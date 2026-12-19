@@ -2,17 +2,87 @@
 
 A local Windows prototype for reviewing recruitment offers. Scores are evidence for manual review. Never use them to declare an employer fraudulent. Use fictional messages and accounts for demonstrations.
 
-## Run from Windows Command Prompt
+## Installation on Windows
 
-Install 64-bit Python 3.12 with the Python launcher, extract the full package to a short writable path such as C:\VH and open the folder containing start.bat. Keep localhost ports 8504 and 8000 free. Run
+Use **64-bit Python 3.12** with the Windows Python launcher. A CPU is enough. The trained text models are included, so you can run the app without downloading training data or retraining. The first setup needs internet access. No paid API key is required.
 
-    start.bat
+### 1. Download the project
 
-Allow time for the first package and optional English speech model downloads. The launcher starts the API on 127.0.0.1:8000 and Streamlit at http://127.0.0.1:8504. Select Create account, then use a unique demo username and a 12–128 character password. Choose English, తెలుగు or हिन्दी above sign-in. The replayable tour explains the main flow. Ctrl+C stops the processes. No paid services or API keys are required. Run start.bat --verify for a self-terminating startup check on alternate ports.
+Choose **Code → Download ZIP** on GitHub and extract it to a writable folder. Alternatively, with Git installed, open **Command Prompt** and run
 
-If the virtual environment is already installed, run .venv\Scripts\python.exe launch.py to start offline. The original Streamlit-only launch still works with python -m streamlit run streamlit_app.py. The extension requires the API.
+```bat
+git clone https://github.com/ParamataChaitanya/VerifiHire.git
+cd VerifiHire
+```
 
-Optional environment variables are VERIFIHIRE_WHISPER (path to a local CTranslate2 base.en model) and VH_DATABASE (SQLite path shared by both processes). By default accounts live in .local/accounts.sqlite3. No signing key is needed. Never distribute local credentials, database files or private recordings. Only load trusted joblib files.
+If you downloaded the ZIP, open the extracted folder containing `start.bat`. To run commands there, type `cmd` in File Explorer's address bar and press Enter.
+
+### 2. Start VerifiHire
+
+Double-click **start.bat** or run these commands in **Command Prompt** from the project folder.
+
+```bat
+py -3.12 --version
+start.bat
+```
+
+The launcher creates `.venv`, installs the packages, prepares the English Faster-Whisper model, then starts FastAPI and Streamlit. Keep the terminal open. The first launch can take several minutes. If the speech download fails, the other checks remain available.
+
+| Open | What to expect |
+| --- | --- |
+| [Dashboard](http://127.0.0.1:8504/) | Language selection and local sign-in |
+| [API health](http://127.0.0.1:8000/health) | JSON with `"status": "ok"` |
+| [API documentation](http://127.0.0.1:8000/docs) | API routes and request formats |
+
+### 3. Try an offer
+
+Select English, తెలుగు or हिन्दी, then **Create account**. Use a new local username (3–32 characters) and a password of 12–128 characters. Sign in and try this fictional offer.
+
+> Pay a registration fee immediately to confirm your internship. WhatsApp only.
+
+Expect a high-priority warning about payment. To try company checks in English, open **Session & history → Use classic input tabs → Text → Optional employer details**. Enter the employer name, recruiter email and website. Select **Run live domain checks** only if you agree to share the domain names with the listed providers. Choose **Assess risk** and open **Verification results**. Email matching runs locally. Domain age requires internet and supports .com, .net and .in (including .co.in).
+
+### 4. Stop and restart
+
+Press **Ctrl+C** in the launcher terminal to stop both services. After installation you can start without reinstalling packages by running
+
+```bat
+.venv\Scripts\python.exe launch.py
+```
+
+Local analysis works offline. Live domain checks need a connection. After pulling an update, run `start.bat` again to install any new dependencies.
+
+### Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Python launcher unavailable | Install Python 3.12 with the launcher, reopen Command Prompt and check `py -3.12 --version`. |
+| Dashboard does not open | Check the health link. Stop any previous VerifiHire launcher before restarting. Ports 8000 and 8504 must be free. |
+| Screenshot extraction fails | Enable Windows English OCR or install Tesseract with English data and put it on PATH. Use a single PNG or JPEG up to 5 MiB and 12 megapixels. |
+| Audio model unavailable | Retry `start.bat` online or point `VERIFIHIRE_WHISPER` to an existing CTranslate2 base.en folder containing `model.bin`. |
+| Domain age shows UNKNOWN | Check the domain suffix and connection. If neither provider confirms a date, no risk points are added. |
+
+To check startup without leaving servers running, use `start.bat --verify`. It checks the API and dashboard on alternate ports 8278 and 8528, then exits.
+
+### Optional configuration
+
+Use the command for your shell **before** starting the launcher in the same window. Replace the sample path with your local speech model folder.
+
+**Command Prompt**
+
+```bat
+set "VERIFIHIRE_WHISPER=C:\Models\whisper-base-en"
+start.bat
+```
+
+**PowerShell**
+
+```powershell
+$env:VERIFIHIRE_WHISPER = 'C:\Models\whisper-base-en'
+.\start.bat
+```
+
+Accounts and community reports are stored locally in `.local/accounts.sqlite3`. Set `VH_DATABASE` to override the shared SQLite path. Keep credentials, databases and private recordings out of Git. Only load trusted joblib files.
 
 ## Demo sequence
 
@@ -59,7 +129,7 @@ POST /auth/login takes username and password for an existing local account. Send
 
 Community endpoints are /reports, /reports/{code}, /reports/{code}/confirm, /admin/reports, /admin/reports/{code}/hide and /admin/audit. Only participants with a private code can preview an unpublished report outside the owner/admin views. Do not publish private codes. Accounts, hashed tokens, audit events, counters, domains, categories, report owners and confirmations persist. The server does not store submitted offers in the account database. Original screenshots and recordings are processed locally. Feedback and history remain in the dashboard session. Close the session when finished.
 
-URL checks inspect submitted addresses locally without fetching their pages. The extension reads the currently opened page after user activation. Optional verification uses Google Public DNS and NIXI RDAP (.in, including .co.in) and Verisign RDAP (.com and .net), with short timeouts and a five-minute cache. UNKNOWN adds no points. The [MCA sample](https://www.mca.gov.in/Ministry/pdf/llpreg_1981.pdf#page=69) is a six-entry historical extract. It verifies a name match only. No company endorsement, live registration or recruiter identity is established. Official reporting links lead to the [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/Webform/Index.aspx) and [suspect reporting form](https://cybercrime.gov.in/Webform/cyber_suspect.aspx).
+URL checks inspect submitted addresses locally without fetching their pages. The extension reads the currently opened page after user activation. Optional verification uses Google Public DNS and NIXI RDAP (.in, including .co.in) and Verisign RDAP (.com and .net), with a five-second RDAP budget, a transient-error retry within that budget and a five-minute success cache. If RDAP cannot confirm a date, the registration domain alone is sent to Who-Dat (who-dat.as93.net) for up to five more seconds. Email domain comparison is local. A match does not authenticate the sender. UNKNOWN adds no points. The [MCA sample](https://www.mca.gov.in/Ministry/pdf/llpreg_1981.pdf#page=69) is a six-entry historical extract. It verifies a name match only. No company endorsement, live registration or recruiter identity is established. Official reporting links lead to the [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/Webform/Index.aspx) and [suspect reporting form](https://cybercrime.gov.in/Webform/cyber_suspect.aspx).
 
 ## Final submission
 

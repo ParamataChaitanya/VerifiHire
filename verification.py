@@ -96,7 +96,7 @@ async def query(client, url, params):
                 delay = r.headers.get("retry-after","")
                 BACKOFF[provider] = time.monotonic()+ (int(delay) if delay.isdigit() else 60)
                 raise ValueError()
-            if r.status_code >= 500 and not attempt:
+            if (r.status_code >= 500 or r.status_code == 408) and not attempt:
                 await asyncio.sleep(.2)
                 continue
             r.raise_for_status()
@@ -114,6 +114,64 @@ def registration_domain(host):
     depth=3 if labels[-1]=="in" and len(labels)>=2 and labels[-2] in INDIA_SUFFIXES else 2
     return ".".join(labels[-depth:]) if len(labels)>=depth else ""
 
+def email_comparison(item):
+    """Display the existing exact or parent-domain comparison without adding risk twice."""
+    host = (urlsplit(item.website or "").hostname or "").lower().removeprefix("www.").rstrip(".")
+    mail = (item.contact_email or "").partition("@")[2].lower().rstrip(".")
+    if not (eligible(host) and eligible(mail)):
+        return None
+    same = host == mail or host.endswith("."+mail) or mail.endswith("."+host)
+    label = "MATCH" if same else "MISMATCH"
+    note = "This does not verify the sender." if same else "Confirm the recruiter independently."
+    return result("email_domain", "PASS" if same else "WARNING",
+                  f"Email domain {label} · {mail} vs {host}. {note}", "Local comparison")
+
+
+def age_result(host, stamp, registrar, source, now=None):
+    from dateutil.relativedelta import relativedelta
+    created = datetime.fromisoformat(stamp)
+    if created.tzinfo is None:
+        raise ValueError("Missing registration timezone")
+    created = created.astimezone(timezone.utc)
+    now = now or datetime.now(timezone.utc)
+    days = (now-created).days
+    if days < 0:
+        raise ValueError("Future registration")
+    delta = relativedelta(now, created)
+    age = ", ".join(f"{n} {unit}" + ("" if n == 1 else "s")
+                    for n,unit in [(delta.years,"year"),(delta.months,"month"),(delta.days,"day")])
+    return result("recent_domain","WARNING" if days < 90 else "PASS",
+                  f"Domain age · {host}: {age} ({days:,} days). Registered {created.date()} UTC. "
+                  f"Registrar: {registrar or 'unavailable'}. Age alone cannot verify a company.", source)
+
+
+async def registration(client, host, source):
+    suffix = host.split(".")[-1]
+    if suffix not in ("com","net","in"):
+        return result("recent_domain","UNKNOWN","Registration lookups support .in, .com and .net.",source)
+    endpoint = "https://rdap.nixiregistry.in/rdap/" if suffix=="in" else f"https://rdap.verisign.com/{suffix}/v1/"
+    try:
+        async with asyncio.timeout(5):
+            data = await query(client,endpoint+"domain/"+host,{})
+            if data["ldhName"].lower().rstrip(".") != host:
+                raise ValueError("Inconsistent registry response")
+            stamp = next(e["eventDate"] for e in data["events"] if e.get("eventAction")=="registration")
+            registrar = next((field[3] for e in data.get("entities",[]) if "registrar" in e.get("roles",[])
+                              for field in e.get("vcardArray",[None,[]])[1] if len(field)>3 and field[0]=="fn"),"unavailable")
+            return age_result(host,stamp,registrar,source)
+    except (TimeoutError,httpx.HTTPError,ValueError,KeyError,TypeError,AttributeError,StopIteration,IndexError,OverflowError):
+        pass
+    backup = "Who-Dat (who-dat.as93.net)"
+    try:
+        async with asyncio.timeout(5):
+            data = await query(client,"https://who-dat.as93.net/"+host,{})
+            if data["domain"].lower().rstrip(".") != host or data["isRegistered"] is not True:
+                raise ValueError("Unconfirmed registration")
+            return age_result(host,data["dates"]["created"],(data.get("registrar") or {}).get("name"),backup)
+    except (TimeoutError,httpx.HTTPError,ValueError,KeyError,TypeError,AttributeError,IndexError,OverflowError):
+        return result("recent_domain","UNKNOWN",f"Domain age unavailable for {host}. Neither source confirmed a date. No risk added.",source+" / "+backup)
+
+
 async def lookup(client, kind, host):
     source = ("NIXI RDAP" if host.endswith(".in") else "Verisign RDAP") if kind=="recent_domain" else "Google Public DNS"
     now = time.monotonic()
@@ -125,23 +183,12 @@ async def lookup(client, kind, host):
     try:
         if not eligible(host):
             raise ValueError()
-        async with asyncio.timeout(4):
-            if kind=="recent_domain":
-                suffix = host.split(".")[-1]
-                if suffix not in ("com","net","in"):
-                    return result(kind,"UNKNOWN","Registration lookups support .in, .com and .net.",source)
-                endpoint = "https://rdap.nixiregistry.in/rdap/" if suffix=="in" else f"https://rdap.verisign.com/{suffix}/v1/"
-                data = await query(client,endpoint+"domain/"+host,{})
-                if data.get("ldhName",host).lower().rstrip(".")!=host:raise ValueError("Inconsistent registry response")
-                stamp = next(e["eventDate"] for e in data["events"] if e["eventAction"]=="registration")
-                days = (datetime.now(timezone.utc)-datetime.fromisoformat(stamp)).days
-                if days < 0:
-                    raise ValueError()
-                registrar = next((field[3] for e in data.get("entities",[]) if "registrar" in e.get("roles",[])
-                                  for field in e.get("vcardArray",[None,[]])[1] if field[0]=="fn"),"unavailable")
-                out = result(kind,"WARNING" if days < 90 else "PASS",
-                    f"Registered {days} days ago. Registrar: {registrar}. Age alone cannot verify a company.",source)
-            else:
+        if kind=="recent_domain":
+            out = await registration(client,host,source)
+            if out["status"]=="UNKNOWN":
+                return out
+        else:
+            async with asyncio.timeout(4):
                 record = "MX" if kind=="mail" else "A"
                 data = await query(client,"https://dns.google/resolve",{"name":host,"type":record})
                 if data["Status"] != 0:
@@ -169,7 +216,7 @@ async def verify(item):
     jobs = [("address",host),("recent_domain",root)]
     if mail:
         jobs.append(("mail",mail))
-    async with httpx.AsyncClient(timeout=1.8, follow_redirects=False, trust_env=False) as client:
+    async with httpx.AsyncClient(timeout=5.0, follow_redirects=False, trust_env=False) as client:
         tasks = [asyncio.create_task(lookup(client,*job)) for job in jobs]
         try:
             for task in asyncio.as_completed(tasks):

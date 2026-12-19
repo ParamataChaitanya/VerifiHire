@@ -124,7 +124,7 @@ def localized(user):
             mail=st.text_input(t("","ఈమెయిల్","ईमेल"))
             site=st.text_input(t("","వెబ్‌సైట్","वेबसाइट")) if mode!=2 else ""
             pay=st.text_input(t("","నెల జీతం ₹","मासिक वेतन ₹"))
-        live=st.checkbox(t("","డొమైన్‌ను Google DNS, NIXI, Verisign తో తనిఖీ చేయండి","डोमेन Google DNS और Verisign से जाँचें"))
+        live=st.checkbox(t("","డొమైన్‌ను Google DNS, NIXI, Verisign / Who-Dat తో తనిఖీ చేయండి","डोमेन Google DNS और Verisign / Who-Dat से जाँचें"))
         remember=st.checkbox(t("","ఈ సెషన్‌లో ఫలితాలు ఉంచండి","इस सत्र में परिणाम सहेजें"))
         signature=(mode,text,company,mail,site,pay,live,ready)
         if signature!=s.get("signature"):s.pop("translated_result",None)

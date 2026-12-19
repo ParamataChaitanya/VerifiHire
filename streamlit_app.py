@@ -19,10 +19,27 @@ from languages import switch,t,guide,speak,login,localized
 from community import community
 import security
 st.html("<style>[data-testid=stHeader]{display:none!important}.st-key-lang{max-width:100%;padding:6px 12px;position:relative;z-index:10} [data-testid=stMainBlockContainer]{overflow-wrap:anywhere} @media(max-width:400px){[data-testid=stMainBlockContainer]{padding-inline:10px!important}}</style>")
+from pathlib import Path
+import base64
+
+def asset(name):
+    return (Path(__file__).parent / "frontend" / name).read_text(encoding="utf-8-sig")
+
+def render_background():
+    # The decorative layer never participates in form events.
+    st.html("<style>"+asset("dashboard.css")+"</style>")
+    backdrop=st.components.v2.component("vh_dashboard_background",
+        html='<div class="scene" aria-hidden="true"><canvas id="sky"></canvas><canvas id="orb" width="1400" height="1400"></canvas></div>',
+        css=asset("sky.css"),js=asset("dashboard.js"))
+    with st.container(key="vhsky"):
+        backdrop(key="dashboard_sky")
+
 with st.container(key="lang"):switch()
 if st.session_state.get("language",0):
-    if not st.session_state.get("_local_user"):login()
-    localized(st.session_state["_local_user"])
+    render_background()
+    with st.container(key="vhmain"):
+        if not st.session_state.get("_local_user"):login()
+        localized(st.session_state["_local_user"])
 require_local()
 s = st.session_state
 s.setdefault("history", [])
@@ -100,21 +117,9 @@ def highlight(text, flags):
                                  for i,v in enumerate(parts))+"</p>")
 
 
-from pathlib import Path
-import base64
-
-def asset(name):
-    return (Path(__file__).parent / "frontend" / name).read_text(encoding="utf-8-sig")
-
 compose=st.components.v2.component("offer_composer",html=asset("composer.html"),
                                     css=asset("composer.css"),js=asset("composer.js"))
-# The decorative layer never participates in form events.
-st.html("<style>"+asset("dashboard.css")+"</style>")
-backdrop=st.components.v2.component("vh_dashboard_background",
-    html='<div class="scene" aria-hidden="true"><canvas id="sky"></canvas><canvas id="orb" width="1400" height="1400"></canvas></div>',
-    css=asset("sky.css"),js=asset("dashboard.js"))
-with st.container(key="vhsky"):
-    backdrop(key="dashboard_sky")
+render_background()
 with st.container(horizontal=True, vertical_alignment="center",key="vhnav"):
     with st.container(key="brand",width="stretch"):
         st.html('<div class="vhword">VerifiHire</div>')
@@ -187,7 +192,7 @@ with st.container(key="vhmain"):
             website=st.text_input("Website including https://",key=prefix+"f5",on_change=invalidate) if mode!=2 else ""
             salary=st.number_input("Monthly pay in INR",key=prefix+"f6",min_value=1,value=None,step=1,on_change=invalidate)
         live=st.toggle("Run live domain checks",key="audio_live" if mode==3 else prefix+"f7",on_change=invalidate,disabled=mode==3 and not ready)
-        st.caption("When enabled, Google Public DNS receives the first host and email domain. NIXI receives .in registration domains. Verisign receives the registration domain for .com and .net.")
+        st.caption("When enabled, Google Public DNS receives the first host and email domain. NIXI receives .in registration domains. Verisign receives the registration domain for .com and .net. If registration lookup fails, Who-Dat (who-dat.as93.net) receives only the registration domain.")
         submit=st.button("Assess risk",icon=":material/search:",type="primary",width="stretch",
                          disabled=not ready or not value.strip())
     else:
