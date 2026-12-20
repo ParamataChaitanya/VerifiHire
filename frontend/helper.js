@@ -14,7 +14,9 @@ const texts=[
  ['Offer address','లింక్','लिंक'],['Recruiter email (optional)','ఈమెయిల్ (ఐచ్ఛికం)','ईमेल (वैकल्पिक)'],
  ['Run live domain checks','డొమైన్ తనిఖీ','डोमेन जाँचें'],['Check link','లింక్ తనిఖీ','लिंक जाँचें'],
  ['Report cybercrime','సైబర్ నేరాన్ని నివేదించండి','साइबर अपराध की रिपोर्ट करें'],
- ['Report suspect identifiers','అనుమానాస్పద వివరాలు నివేదించండి','संदिग्ध विवरण भेजें']
+ ['Report suspect identifiers','అనుమానాస్పద వివరాలు నివేదించండి','संदिग्ध विवरण भेजें'],
+ ['Checks complete','తనిఖీలు పూర్తయ్యాయి','जाँच पूरी हुई'],
+ ['Next steps','తదుపరి చర్యలు','अगले कदम']
 ]
 lang.selectedIndex=Number(new URL(location.href).searchParams.get('lang'))||0
 lang.onchange=()=>location.search='?lang='+lang.selectedIndex

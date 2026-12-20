@@ -15,11 +15,11 @@ st.set_page_config(page_title="VerifiHire · Offer review", page_icon=":material
 from analyze import warm
 warm()
 from local_auth import require_local
-from languages import switch,t,guide,explain,login,localized,local_report,media_choice
+from languages import switch,t,guide,explain,login,localized,local_report,media_choice,render_gauge
 from community import community
 from admin_panel import route as admin_route
 import security
-st.html("<style>[data-testid=stHeader]{display:none!important}.st-key-lang{max-width:100%;padding:6px 12px;position:relative;z-index:10} [data-testid=stMainBlockContainer]{overflow-wrap:anywhere} @media(max-width:400px){[data-testid=stMainBlockContainer]{padding-inline:10px!important}}</style>")
+st.html("<style>[data-testid=stHeader]{display:none!important}html,body,[data-testid=stAppViewContainer],[data-testid=stMain]{overflow-x:clip!important}.st-key-lang{max-width:100%;padding:6px 12px;position:relative;z-index:10}[data-testid=stMainBlockContainer]{overflow-wrap:anywhere;word-break:break-word}@media(max-width:420px){[data-testid=stMainBlockContainer]{padding-inline:10px!important}}</style>")
 from pathlib import Path
 import base64
 
@@ -177,7 +177,7 @@ with st.container(key="vhmain"):
                                               key=prefix+"clip"+str(s.get("audio_version",0)))
                         if st.button("Transcribe recording",disabled=clip is None):
                             try:
-                                with st.spinner("Validating and transcribing locally?"):
+                                with st.spinner("Validating and transcribing locally…"):
                                     s.audio_result=transcribe(clip.getvalue(),clip.type,clip.name,hint)
                                 st.rerun()
                             except HTTPException as err:
@@ -313,13 +313,7 @@ with st.container(key="vhmain"):
             st.warning("Insufficient evidence. Add the full offer text.")
         else:
             st.html(f'<div role="status" data-vh-result="{s.serial}" style="font-weight:600">{d["risk_level"]} · {score}/100</div>')
-            st.echarts_chart({"series":[{"type":"gauge","startAngle":180,"endAngle":0,
-                "center":["50%","80%"],"radius":"135%","axisLine":{"lineStyle":{"width":16,
-                "color":[[.3,"#15836b"],[.65,"#df961a"],[1,"#ca4343"]]}},
-                "axisLabel":{"show":False},"splitLine":{"show":False},"axisTick":{"show":False},
-                "pointer":{"length":"70%","width":4},"detail":{"offsetCenter":[0,"12%"],
-                "fontSize":19,"formatter":"{value}/100 · "+d["risk_level"]},
-                "data":[{"value":score}]}]},height=190,alt=f"{d['risk_level']} risk, {score} out of 100")
+            render_gauge(score, d["risk_level"], f"{d['risk_level']} risk, {score} out of 100")
         explain(d)
         st.text(d["explanation"])
         if d["shap_points"]:

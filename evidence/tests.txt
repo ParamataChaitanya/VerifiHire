@@ -1,11 +1,38 @@
 test_indian_domains (tests.test_acceptance.Requirements.test_indian_domains) ... ok
 test_log_translations (tests.test_acceptance.Requirements.test_log_translations) ... ok
-test_probability_and_threshold (tests.test_acceptance.Requirements.test_probability_and_threshold) ... ok
+test_probability_and_threshold (tests.test_acceptance.Requirements.test_probability_and_threshold) ... C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LinearSVC from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+ok
 test_audit_privacy_and_revocation (tests.test_admin_roles.AdminRoles.test_audit_privacy_and_revocation) ... ok
 test_local_setup (tests.test_admin_roles.AdminRoles.test_local_setup) ... ok
 test_no_self_promotion (tests.test_admin_roles.AdminRoles.test_no_self_promotion) ... ok
 test_roles (tests.test_admin_roles.AdminRoles.test_roles) ... ok
-test_conflict (tests.test_analyze.RuleTests.test_conflict) ... ok
+test_conflict (tests.test_analyze.RuleTests.test_conflict) ... C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+ok
 test_contact (tests.test_analyze.RuleTests.test_contact) ... ok
 test_context (tests.test_analyze.RuleTests.test_context) ... ok
 test_demand (tests.test_analyze.RuleTests.test_demand) ... ok
@@ -20,9 +47,9 @@ test_fields (tests.test_api.ApiTests.test_fields) ... ok
 test_health (tests.test_api.ApiTests.test_health) ... ok
 test_invalid (tests.test_api.ApiTests.test_invalid) ... ok
 test_payment (tests.test_api.ApiTests.test_payment) ... ok
-test_real (tests.test_audio.AudioTests.test_real) ... ok
+test_real (tests.test_audio.AudioTests.test_real) ... skipped 'Optional audio environment'
 test_reject (tests.test_audio.AudioTests.test_reject) ... ok
-test_silence_and_duration (tests.test_audio.AudioTests.test_silence_and_duration) ... ok
+test_silence_and_duration (tests.test_audio.AudioTests.test_silence_and_duration) ... skipped 'Optional decoder'
 test_text_equivalence (tests.test_audio.AudioTests.test_text_equivalence) ... ok
 ok
 ok
@@ -43,18 +70,43 @@ test_mail_cache (tests.test_link.LinkTests.test_mail_cache) ... ok
 test_private (tests.test_link.LinkTests.test_private) ... ok
 test_rate (tests.test_link.LinkTests.test_rate) ... ok
 test_stream (tests.test_link.LinkTests.test_stream) ... ok
-test_denials (tests.test_multilingual.Multilingual.test_denials) ... ok
+test_denials (tests.test_multilingual.Multilingual.test_denials) ... C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator FeatureUnion from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+C:\Users\kasya\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+ok
 test_language_and_context (tests.test_multilingual.Multilingual.test_language_and_context) ... ok
 test_model_fallback (tests.test_multilingual.Multilingual.test_model_fallback) ... ok
 test_original_entities_stay_local (tests.test_multilingual.Multilingual.test_original_entities_stay_local) ... ok
 test_payment_routes (tests.test_multilingual.Multilingual.test_payment_routes) ... ok
-test_screenshots (tests.test_multilingual.Multilingual.test_screenshots) ... ok
-test_speech_review (tests.test_multilingual.Multilingual.test_speech_review) ... ok
+test_screenshots (tests.test_multilingual.Multilingual.test_screenshots) ... skipped 'Optional OCR packs'
+test_speech_review (tests.test_multilingual.Multilingual.test_speech_review) ... skipped 'Optional multilingual speech weights'
 ok
 test_alerts (tests.test_phase2.PhaseTwo.test_alerts) ... ok
 test_community (tests.test_phase2.PhaseTwo.test_community) ... ok
 test_explain (tests.test_phase2.PhaseTwo.test_explain) ... ok
 test_limit (tests.test_phase2.PhaseTwo.test_limit) ... ok
+test_responsive_and_focus_css_rules (tests.test_phase2_upgrade.BenchmarkAndCssTests.test_responsive_and_focus_css_rules) ... ok
+test_summarize_times (tests.test_phase2_upgrade.BenchmarkAndCssTests.test_summarize_times) ... ok
+test_speech_text_all_levels_and_insufficient (tests.test_phase2_upgrade.SpeechTests.test_speech_text_all_levels_and_insufficient) ... ok
+test_speech_text_languages_and_content (tests.test_phase2_upgrade.SpeechTests.test_speech_text_languages_and_content) ... ok
+test_voice_fallback_assets_exist (tests.test_phase2_upgrade.SpeechTests.test_voice_fallback_assets_exist) ... ok
+test_catalog_key_parity_and_scripts (tests.test_phase2_upgrade.TranslationTests.test_catalog_key_parity_and_scripts) ... ok
+test_login_error_localization (tests.test_phase2_upgrade.TranslationTests.test_login_error_localization) ... ok
+test_lookup_fallback_and_formatting (tests.test_phase2_upgrade.TranslationTests.test_lookup_fallback_and_formatting) ... ok
+test_onboarding_step_count_and_translations (tests.test_phase2_upgrade.TranslationTests.test_onboarding_step_count_and_translations) ... ok
+ok
+ok
+ok
+ok
 test_bad_label (tests.test_prepare.Checks.test_bad_label) ... ok
 test_near (tests.test_prepare.Checks.test_near) ... ok
 test_split (tests.test_prepare.Checks.test_split) ... ok
@@ -69,6 +121,6 @@ test_metrics (tests.test_train.TrainingTests.test_metrics) ... ok
 test_preference (tests.test_train.TrainingTests.test_preference) ... ok
 
 ----------------------------------------------------------------------
-Ran 69 tests in 63.080s
+Ran 82 tests in 69.689s
 
-OK
+OK (skipped=4)

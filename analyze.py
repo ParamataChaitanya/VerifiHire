@@ -12,6 +12,11 @@ DISCLAIMER = "This assessment cannot prove fraud or confirm legitimacy. Verify t
 from functools import lru_cache
 
 
+@lru_cache(maxsize=1)
+def load_rules():
+    return json.loads((ROOT / "rules.json").read_text(encoding="utf-8-sig"))
+
+
 def configured():
     return (ROOT / "results/local/models/validation.json").is_file()
 
@@ -63,7 +68,7 @@ def fuse(points, probability, strong, cfg):
 
 def analyze(text, *, company="", email="", website="", monthly_inr=None,
             checks=(), input_type="text", use_model=False):
-    cfg = json.loads((ROOT / "rules.json").read_text(encoding="utf-8-sig"))
+    cfg = load_rules()
     t = " ".join(text.lower().replace("’", "'").split())
     if not re.search(r"\w", t) and not website:
         raise ValueError("Supply offer text or a website.")

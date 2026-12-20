@@ -13,25 +13,28 @@ class Dashboard(unittest.TestCase):
         self.assertFalse(a.exception)
         return a
 
+    def _btn(self, app, label):
+        return next(b for b in app.button if b.label == label)
+
     def test_text(self):
         a=self.open_tab("Text")
         a.text_area[0].set_value("Pay a registration fee immediately.").run()
         a.checkbox[0].check().run()
-        a.button[2].click().run()
+        self._btn(a, "Assess risk").click().run()
         self.assertEqual(a.session_state["report"]["risk_level"],"High")
         self.assertEqual(len(a.session_state["history"]),1)
-        a.button[3].click().run()
+        self._btn(a, "Delete history").click().run()
         self.assertFalse(a.session_state["history"])
         a.text_area[0].set_value("A different offer").run()
         self.assertNotIn("report",a.session_state)
-        a.button[0].click().run()
+        self._btn(a, "Clear session").click().run()
         self.assertFalse(a.exception)
         self.assertFalse(a.text_area[0].value)
 
     def test_url(self):
         a=self.open_tab("Link")
         a.text_input[0].set_value("https://micros0ft-careers.example/pay").run()
-        a.button[2].click().run()
+        self._btn(a, "Assess risk").click().run()
         self.assertEqual(a.session_state["report"]["risk_score"],30)
 
     def test_picture(self):
@@ -41,5 +44,5 @@ class Dashboard(unittest.TestCase):
             self.skipTest("OCR not installed")
         self.assertIn("registration fee",a.text_area[0].value)
         a.checkbox[0].check().run()
-        a.button[2].click().run()
+        self._btn(a, "Assess risk").click().run()
         self.assertEqual(a.session_state["report"]["input_type"],"image")

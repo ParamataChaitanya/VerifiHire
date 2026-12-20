@@ -8,7 +8,7 @@ section,article{background:white;border:1px solid #cddedc;padding:24px;border-ra
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
 textarea,img,input{max-width:100%}textarea{box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #91aaa9;border-radius:10px}
 img{max-height:440px;display:block;margin:15px auto}button{background:#08685b;color:white;font:bold 16px system-ui;padding:14px 20px;border:0;border-radius:10px;margin-top:16px;cursor:pointer}
-button:disabled{opacity:.45}small{display:block}h2{margin-top:0}#status{color:#784911}
+button:disabled{opacity:.45}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #09655b;outline-offset:2px}small{display:block}h2{margin-top:0}#status{color:#784911}
 </style>
 <select aria-label="Language" id="language"><option>English</option><option>తెలుగు</option><option>हिन्दी</option></select><form id="session"><label>Username <input id="account" autocomplete="username" required></label><label>Password <input type="password" id="secret" autocomplete="current-password" required></label><button>Sign in</button><output id="state"></output></form>
 <header>VerifiHire &nbsp; / &nbsp; Local review</header>
@@ -68,7 +68,7 @@ go.onclick=async()=>{
  add('h2',d.risk_level+(d.risk_score===null?'':' · '+d.risk_score+'/100'));
  add('p',d.explanation);add('p','SHAP '+JSON.stringify(d.shap_points));
  for(const h of d.triggered_rules.slice(3))add('p',h.description);
- add('strong','Next steps');for(const action of d.recommended_actions)add('p','• '+action);
+ add('strong',tr('Next steps','తదుపరి చర్యలు','अगले कदम'));for(const action of d.recommended_actions)add('p','• '+action);
  add('small',tr(d.warnings.join(' '),'పదాలు సరిచూడండి.','शब्द जाँचें।'));add('p',d.disclaimer);translatedReport(d,result);result.hidden=false;result.scrollIntoView();
  }catch(e){msg.textContent=failure(e)}finally{go.disabled=file.disabled=words.disabled=ok.disabled=false}
 };
