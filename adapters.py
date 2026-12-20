@@ -79,12 +79,12 @@ class TextAdapter(InputAdapter[TextRequest]):
     async def extract(self, source: TextRequest) -> NormalizedInput:
         raw = source.text
         text = " ".join(raw.split())
-        label = re.search(r"(?im)^\s*(?:company|employer|organisation|organization)[ \t]*[:=-][ \t]*([^\n\r|;]{1,180})", raw)
+        label = re.search(r"(?im)^\s*(?:company|employer|organisation|organization|कंपनी|संस्था|नियोक्ता|కంపెనీ|సంస్థ|యజమాని)[ \t]*[:=-][ \t]*([^\n\r|;]{1,180})", raw)
         emails = unique([source.contact_email, *re.findall(EMAIL, text)])
         phones = unique(re.findall(r"(?<!\w)\+?\d(?:[ ().-]?\d){8,14}(?!\w)", text))
         urls, hosts, warnings = [], [], []
         for link in re.findall(r"(?i)\b(?:https?://|www\.)[^\s<>]+", text):
-            link = link.rstrip(".,;:!?)")
+            link = link.rstrip(".,;:!?)।")
             if link.lower().startswith("www."):
                 link = "https://" + link
             try:

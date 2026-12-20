@@ -15,8 +15,9 @@ st.set_page_config(page_title="VerifiHire · Offer review", page_icon=":material
 from analyze import warm
 warm()
 from local_auth import require_local
-from languages import switch,t,guide,speak,login,localized
+from languages import switch,t,guide,explain,login,localized,local_report,media_choice
 from community import community
+from admin_panel import route as admin_route
 import security
 st.html("<style>[data-testid=stHeader]{display:none!important}.st-key-lang{max-width:100%;padding:6px 12px;position:relative;z-index:10} [data-testid=stMainBlockContainer]{overflow-wrap:anywhere} @media(max-width:400px){[data-testid=stMainBlockContainer]{padding-inline:10px!important}}</style>")
 from pathlib import Path
@@ -39,6 +40,7 @@ if st.session_state.get("language",0):
     render_background()
     with st.container(key="vhmain"):
         if not st.session_state.get("_local_user"):login()
+        admin_route(st.session_state["_local_user"],t)
         localized(st.session_state["_local_user"])
 require_local()
 s = st.session_state
@@ -81,9 +83,11 @@ def view_changed():
 def clear():
     keep_tabs=s.get("classic",False) or ("source" in s and not s.get("classic_off"))
     user=s["_local_user"]
+    admin=s.get("_admin_session",False)
     next_epoch=s.epoch+1
     s.clear()
     s["_local_user"]=user
+    s["_admin_session"]=admin
     s.epoch=next_epoch
     s.classic=keep_tabs
 
@@ -100,7 +104,7 @@ async def review(adapter, request):
         if kind == "check":
             check_line(data)
         else:
-            return data
+            return local_report(data,item)
 
 
 def highlight(text, flags):
@@ -120,6 +124,7 @@ def highlight(text, flags):
 compose=st.components.v2.component("offer_composer",html=asset("composer.html"),
                                     css=asset("composer.css"),js=asset("composer.js"))
 render_background()
+admin_route(s["_local_user"],t)
 with st.container(horizontal=True, vertical_alignment="center",key="vhnav"):
     with st.container(key="brand",width="stretch"):
         st.html('<div class="vhword">VerifiHire</div>')
@@ -143,25 +148,27 @@ with st.container(key="vhmain"):
                 value = st.text_area("Offer, email or chat",key=prefix+"f0",height=180,max_chars=30000,
                     placeholder="Paste the full message here…",on_change=invalidate)
             elif mode==1:
+                hint=media_choice(invalidate)
                 upload = st.file_uploader("Screenshot · PNG or JPEG up to 5 MiB",type=["png","jpg","jpeg"],on_change=invalidate)
                 ready=False
                 if upload:
-                    if s.get("image_id") != upload.file_id:
+                    if s.get("image_id") != (upload.file_id,hint):
                         try:
                             with st.spinner("Reading screenshot locally…"):
-                                s.preview=recognize(upload.getvalue())
-                            s.image_id=upload.file_id
+                                s.preview=recognize(upload.getvalue(),hint)
+                            s.image_id=(upload.file_id,hint)
                         except HTTPException as err:
                             st.error(err.detail)
-                    if s.get("image_id")==upload.file_id:
+                    if s.get("image_id")== (upload.file_id,hint):
                         confidence=s.preview["confidence"]
                         st.caption(s.preview["engine"]+" · "+" ".join(s.preview["warnings"]))
                         value=st.text_area("Correct the extracted text",s.preview["text"],height=160,
-                                           key="ocr"+upload.file_id,on_change=invalidate)
+                                           key="ocr"+hint+upload.file_id,on_change=invalidate)
                         ready=st.checkbox("I reviewed this text",key="confirm"+upload.file_id+str(hash(value)),on_change=invalidate)
             elif mode==3:
                 ready=False
-                st.caption("English calls · WAV, MP3, M4A or OGG · 5 MiB · 3 minutes maximum. Transcription runs locally.")
+                hint=media_choice(drop_audio)
+                st.caption("Audio · WAV, MP3, M4A or OGG · 5 MiB · 3 minutes maximum. Transcription runs locally.")
                 consent=st.checkbox("I have permission to process this recording and consent to transcription.",
                                     key="audio_consent",on_change=drop_audio)
                 if consent:
@@ -171,14 +178,14 @@ with st.container(key="vhmain"):
                         if st.button("Transcribe recording",disabled=clip is None):
                             try:
                                 with st.spinner("Validating and transcribing locally?"):
-                                    s.audio_result=transcribe(clip.getvalue(),clip.type,clip.name)
+                                    s.audio_result=transcribe(clip.getvalue(),clip.type,clip.name,hint)
                                 st.rerun()
                             except HTTPException as err:
                                 st.error(err.detail)
                     else:
                         preview=s.audio_result
                         st.success(f"Transcribed {preview['duration_seconds']} seconds with Faster-Whisper")
-                        st.caption(preview["warnings"][0]+" Remove private details and irrelevant speaker turns.")
+                        st.caption(" ".join(preview["warnings"])+" Remove private details and irrelevant speaker turns.")
                         value=st.text_area("Review and edit transcript",preview["text"],height=170,
                                            max_chars=30000,key="audio_words",on_change=changed_words)
                         ready=st.checkbox("I reviewed this transcript",key="audio_confirm",on_change=invalidate)
@@ -214,6 +221,9 @@ with st.container(key="vhmain"):
         op=action.get("op")
         value=s.get("last_message","")
         submit=op=="submit"
+        with st.expander("Image and audio language"):
+            hint=media_choice()
+            st.caption("Choose before uploading. Review names, amounts and code-switching before submitting.")
         if op in ("image","audio"):
             invalidate()
             response={"id":action["id"]}
@@ -224,9 +234,9 @@ with st.container(key="vhmain"):
                     if op=="audio":
                         if action.get("consent") is not True:
                             raise HTTPException(403,"Permission required.")
-                        preview=transcribe(raw,action["mime"],action["name"])
+                        preview=transcribe(raw,action["mime"],action["name"],hint)
                     else:
-                        preview=recognize(raw)
+                        preview=recognize(raw,hint)
                 response["preview"]=preview
                 s.ocr_score=preview.get("confidence")
             except (HTTPException,ValueError) as err:
@@ -310,7 +320,7 @@ with st.container(key="vhmain"):
                 "pointer":{"length":"70%","width":4},"detail":{"offsetCenter":[0,"12%"],
                 "fontSize":19,"formatter":"{value}/100 · "+d["risk_level"]},
                 "data":[{"value":score}]}]},height=190,alt=f"{d['risk_level']} risk, {score} out of 100")
-        speak(d)
+        explain(d)
         st.text(d["explanation"])
         if d["shap_points"]:
             st.text("SHAP · priority points from zero baseline")

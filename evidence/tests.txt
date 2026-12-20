@@ -1,6 +1,10 @@
 test_indian_domains (tests.test_acceptance.Requirements.test_indian_domains) ... ok
 test_log_translations (tests.test_acceptance.Requirements.test_log_translations) ... ok
 test_probability_and_threshold (tests.test_acceptance.Requirements.test_probability_and_threshold) ... ok
+test_audit_privacy_and_revocation (tests.test_admin_roles.AdminRoles.test_audit_privacy_and_revocation) ... ok
+test_local_setup (tests.test_admin_roles.AdminRoles.test_local_setup) ... ok
+test_no_self_promotion (tests.test_admin_roles.AdminRoles.test_no_self_promotion) ... ok
+test_roles (tests.test_admin_roles.AdminRoles.test_roles) ... ok
 test_conflict (tests.test_analyze.RuleTests.test_conflict) ... ok
 test_contact (tests.test_analyze.RuleTests.test_contact) ... ok
 test_context (tests.test_analyze.RuleTests.test_context) ... ok
@@ -39,14 +43,21 @@ test_mail_cache (tests.test_link.LinkTests.test_mail_cache) ... ok
 test_private (tests.test_link.LinkTests.test_private) ... ok
 test_rate (tests.test_link.LinkTests.test_rate) ... ok
 test_stream (tests.test_link.LinkTests.test_stream) ... ok
+test_denials (tests.test_multilingual.Multilingual.test_denials) ... ok
+test_language_and_context (tests.test_multilingual.Multilingual.test_language_and_context) ... ok
+test_model_fallback (tests.test_multilingual.Multilingual.test_model_fallback) ... ok
+test_original_entities_stay_local (tests.test_multilingual.Multilingual.test_original_entities_stay_local) ... ok
+test_payment_routes (tests.test_multilingual.Multilingual.test_payment_routes) ... ok
+test_screenshots (tests.test_multilingual.Multilingual.test_screenshots) ... ok
+test_speech_review (tests.test_multilingual.Multilingual.test_speech_review) ... ok
+ok
 test_alerts (tests.test_phase2.PhaseTwo.test_alerts) ... ok
 test_community (tests.test_phase2.PhaseTwo.test_community) ... ok
 test_explain (tests.test_phase2.PhaseTwo.test_explain) ... ok
 test_limit (tests.test_phase2.PhaseTwo.test_limit) ... ok
 test_bad_label (tests.test_prepare.Checks.test_bad_label) ... ok
 test_near (tests.test_prepare.Checks.test_near) ... ok
-test_split (tests.test_prepare.Checks.test_split) ... Matplotlib is building the font cache; this may take a moment.
-ok
+test_split (tests.test_prepare.Checks.test_split) ... ok
 test_decisions_and_rank (tests.test_reliability.ReliabilityTests.test_decisions_and_rank) ... ok
 test_exact_shap_across_knots (tests.test_reliability.ReliabilityTests.test_exact_shap_across_knots) ... ok
 test_runtime_matches_fitting_transform (tests.test_reliability.ReliabilityTests.test_runtime_matches_fitting_transform) ... ok
@@ -58,6 +69,6 @@ test_metrics (tests.test_train.TrainingTests.test_metrics) ... ok
 test_preference (tests.test_train.TrainingTests.test_preference) ... ok
 
 ----------------------------------------------------------------------
-Ran 57 tests in 96.344s
+Ran 69 tests in 63.080s
 
 OK

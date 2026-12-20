@@ -18,3 +18,6 @@ client_secret*.json
 !.coveragerc
 *.sqlite3*
 *.db
+!results/multilingual/
+results/multilingual/*
+!results/multilingual/logistic.joblib

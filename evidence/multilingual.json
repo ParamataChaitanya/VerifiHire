@@ -1,0 +1,608 @@
+{
+  "historical_rows": 9522,
+  "synthetic_rows": 132,
+  "original_full_english": {
+    "n": 3174,
+    "matrix": [
+      [
+        2918,
+        113
+      ],
+      [
+        27,
+        116
+      ]
+    ],
+    "accuracy": 0.95589,
+    "precision": 0.50655,
+    "recall": 0.81119,
+    "f1": 0.62366,
+    "fpr": 0.03728,
+    "fnr": 0.18881
+  },
+  "excluded": {
+    "en": 857
+  },
+  "train_sha256": "3c46742c52e6fc7ee683307313f976c4da27e19188895186dcb28a501fc50dcf",
+  "examples_sha256": "0424c678a89873409af2db42d1a1e942b6c5206b22560a2e76b73684f776cb33",
+  "updated_full_english": {
+    "n": 3174,
+    "matrix": [
+      [
+        2918,
+        113
+      ],
+      [
+        27,
+        116
+      ]
+    ],
+    "accuracy": 0.95589,
+    "precision": 0.50655,
+    "recall": 0.81119,
+    "f1": 0.62366,
+    "fpr": 0.03728,
+    "fnr": 0.18881
+  },
+  "decision_changes_english": 0,
+  "strata": {
+    "en": {
+      "old": {
+        "n": 2317,
+        "matrix": [
+          [
+            2102,
+            103
+          ],
+          [
+            25,
+            87
+          ]
+        ],
+        "accuracy": 0.94476,
+        "precision": 0.45789,
+        "recall": 0.77679,
+        "f1": 0.57616,
+        "fpr": 0.04671,
+        "fnr": 0.22321
+      },
+      "new": {
+        "n": 2317,
+        "matrix": [
+          [
+            2102,
+            103
+          ],
+          [
+            25,
+            87
+          ]
+        ],
+        "accuracy": 0.94476,
+        "precision": 0.45789,
+        "recall": 0.77679,
+        "f1": 0.57616,
+        "fpr": 0.04671,
+        "fnr": 0.22321
+      },
+      "candidate": {
+        "n": 2317,
+        "matrix": [
+          [
+            2172,
+            33
+          ],
+          [
+            48,
+            64
+          ]
+        ],
+        "accuracy": 0.96504,
+        "precision": 0.65979,
+        "recall": 0.57143,
+        "f1": 0.61244,
+        "fpr": 0.01497,
+        "fnr": 0.42857
+      },
+      "detected": {
+        "en": 2298,
+        "unknown": 19
+      }
+    },
+    "te": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "fnr": 1.0
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.71429,
+        "recall": 0.83333,
+        "f1": 0.76923,
+        "fpr": 0.33333,
+        "fnr": 0.16667
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.71429,
+        "recall": 0.83333,
+        "f1": 0.76923,
+        "fpr": 0.33333,
+        "fnr": 0.16667
+      },
+      "detected": {
+        "te": 12
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.71429,
+        "recall": 0.83333,
+        "f1": 0.76923,
+        "fpr": 0.33333,
+        "fnr": 0.16667
+      },
+      "insufficient": 0
+    },
+    "hi": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "fnr": 1.0
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.66667,
+        "fpr": 0.0,
+        "fnr": 0.5
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            6,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.66667,
+        "fpr": 0.0,
+        "fnr": 0.5
+      },
+      "detected": {
+        "hi": 12
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.91667,
+        "precision": 0.85714,
+        "recall": 1.0,
+        "f1": 0.92308,
+        "fpr": 0.16667,
+        "fnr": 0.0
+      },
+      "insufficient": 0
+    },
+    "te_latn": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.33333,
+        "f1": 0.4,
+        "fpr": 0.33333,
+        "fnr": 0.66667
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.8,
+        "recall": 0.66667,
+        "f1": 0.72727,
+        "fpr": 0.16667,
+        "fnr": 0.33333
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.8,
+        "recall": 0.66667,
+        "f1": 0.72727,
+        "fpr": 0.16667,
+        "fnr": 0.33333
+      },
+      "detected": {
+        "te_latn+en": 6,
+        "te_latn": 6
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.83333,
+        "precision": 0.83333,
+        "recall": 0.83333,
+        "f1": 0.83333,
+        "fpr": 0.16667,
+        "fnr": 0.16667
+      },
+      "insufficient": 0
+    },
+    "hi_latn": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.75,
+        "precision": 0.71429,
+        "recall": 0.83333,
+        "f1": 0.76923,
+        "fpr": 0.33333,
+        "fnr": 0.16667
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.66667,
+        "precision": 0.66667,
+        "recall": 0.66667,
+        "f1": 0.66667,
+        "fpr": 0.33333,
+        "fnr": 0.33333
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.66667,
+        "precision": 0.66667,
+        "recall": 0.66667,
+        "f1": 0.66667,
+        "fpr": 0.33333,
+        "fnr": 0.33333
+      },
+      "detected": {
+        "hi_latn": 8,
+        "hi_latn+en": 4
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.83333,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.85714,
+        "fpr": 0.33333,
+        "fnr": 0.0
+      },
+      "insufficient": 0
+    },
+    "te_mix": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.41667,
+        "precision": 0.44444,
+        "recall": 0.66667,
+        "f1": 0.53333,
+        "fpr": 0.83333,
+        "fnr": 0.33333
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.66667,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "fpr": 0.66667,
+        "fnr": 0.0
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.66667,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "fpr": 0.66667,
+        "fnr": 0.0
+      },
+      "detected": {
+        "te+en": 12
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.66667,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "fpr": 0.66667,
+        "fnr": 0.0
+      },
+      "insufficient": 0
+    },
+    "hi_mix": {
+      "old": {
+        "n": 12,
+        "matrix": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "accuracy": 0.41667,
+        "precision": 0.44444,
+        "recall": 0.66667,
+        "f1": 0.53333,
+        "fpr": 0.83333,
+        "fnr": 0.33333
+      },
+      "new": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.83333,
+        "precision": 0.83333,
+        "recall": 0.83333,
+        "f1": 0.83333,
+        "fpr": 0.16667,
+        "fnr": 0.16667
+      },
+      "candidate": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "accuracy": 0.83333,
+        "precision": 0.83333,
+        "recall": 0.83333,
+        "f1": 0.83333,
+        "fpr": 0.16667,
+        "fnr": 0.16667
+      },
+      "detected": {
+        "hi+en": 12
+      },
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "accuracy": 0.91667,
+        "precision": 0.85714,
+        "recall": 1.0,
+        "f1": 0.92308,
+        "fpr": 0.16667,
+        "fnr": 0.0
+      },
+      "insufficient": 0
+    }
+  },
+  "sha256": "905f1d1c57f9d4dda1a8725355f906294928c08df187041703ed6ea3c172d5c3"
+}

@@ -1,4 +1,4 @@
-﻿"""Bounded upload and transcription shared by FastAPI and Streamlit."""
+"""Bounded upload and transcription shared by FastAPI and Streamlit."""
 import json
 from pathlib import Path
 import subprocess
@@ -16,7 +16,8 @@ ERRORS={413:"Use a recording under 5 MiB and at most three minutes.",
         503:"Local transcription unavailable. Check the audio setup or use Text."}
 
 
-def transcribe(raw,mime,name=None):
+def transcribe(raw,mime,name=None,language="auto"):
+    if language not in ("auto","en","te","hi"):raise HTTPException(422,"Invalid speech language.")
     if not raw:
         raise HTTPException(400,"Empty recording.")
     if len(raw)>LIMIT:
@@ -31,7 +32,7 @@ def transcribe(raw,mime,name=None):
         raise HTTPException(429,"Another clip is being processed. Try again shortly.")
     try:
         worker=Path(__file__).with_name("audio_transcriber.py")
-        proc=subprocess.run([sys.executable,str(worker),kind],input=raw,capture_output=True,
+        proc=subprocess.run([sys.executable,str(worker),kind,language],input=raw,capture_output=True,
                             timeout=120,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         data=json.loads(proc.stdout)
         if "error" in data:

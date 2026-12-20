@@ -1,4 +1,4 @@
-﻿"""Local OCR. Pass a re-encoded PNG through stdin, never an uploaded filename."""
+"""Local OCR. Pass a re-encoded PNG through stdin, never an uploaded filename."""
 import csv
 import io
 import os
@@ -83,8 +83,27 @@ def windows_text(png):
     finally:
         prepare_ocr()
 
-def recognize(raw):
+def multilingual_ocr(png,langs):
+    import tesserocr
+    folder=Path(__file__).resolve().parent/".local/tessdata"
+    with tesserocr.PyTessBaseAPI(path=str(folder),lang=langs,psm=tesserocr.PSM.SINGLE_BLOCK) as ocr:
+        with Image.open(io.BytesIO(png)) as image:
+            ocr.SetImage(image)
+            return ocr.GetUTF8Text().strip(),float(ocr.MeanTextConf())
+
+
+def recognize(raw,language="auto"):
+    langs={"en":"eng","auto":"eng+tel+hin","te":"tel+eng","hi":"hin+eng"}.get(language)
+    if not langs:raise HTTPException(422,"Invalid OCR language.")
     png = preprocess(raw)
+    folder=Path(__file__).resolve().parent/".local/tessdata"
+    if all((folder/(lang+".traineddata")).is_file() for lang in ("tel","hin","eng")):
+        try:
+            text,confidence=multilingual_ocr(png,langs)
+            if text:
+                return dict(text=text,engine="Tesseract · "+langs,confidence=confidence,warnings=notes(text,confidence))
+        except (ImportError,RuntimeError,OSError,UnicodeError):
+            pass
     exe = shutil.which("tesseract")
     if exe:
         cmd = [exe, "stdin", "stdout", "-l", "eng", "--psm", "6", "tsv"]
@@ -109,7 +128,7 @@ def recognize(raw):
         if scores:
             confidence = round(sum(scores)/len(scores), 1)
     return dict(text=output.strip(), engine="Tesseract" if exe else "Windows OCR",
-                confidence=confidence, warnings=notes(output, confidence))
+                confidence=confidence, warnings=notes(output, confidence)+["English OCR fallback. Check regional text or install multilingual support."])
 
 
 def notes(text, confidence):

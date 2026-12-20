@@ -34,6 +34,8 @@ class Term(BaseModel):
 
 
 class Report(BaseModel):
+    detected_language: str = "unknown"
+    model_family: str = "rules"
     input_type: Literal["text", "image", "link", "audio"]
     risk_score: int | None = Field(ge=0, le=100)
     risk_level: Literal["Low", "Medium", "High", "Insufficient evidence"]
@@ -80,6 +82,9 @@ async def score(item, checks):
     # Exclude contact tokens and long numerical identifiers from public word lists.
     hidden=set(re.findall(r"\w+"," ".join(item.extracted_emails+item.extracted_phones).lower()))
     data["top_terms"]=[x for x in data["top_terms"] if not hidden.intersection(x["term"].split()) and not re.search(r"\d{6}",x["term"])]
+    if data["model_family"]=="multilingual":
+        private=" ".join(item.extracted_emails+item.extracted_phones).casefold()
+        data["top_terms"]=[x for x in data["top_terms"] if x["term"].strip().casefold() not in private]
     return Report(**data)
 
 
@@ -158,14 +163,14 @@ async def preview_page():
 
 @app.post("/extract/image", openapi_extra={"requestBody":{"required":True,"content":{
     mime: {"schema":{"type":"string","format":"binary"}} for mime in ("image/png","image/jpeg")}}})
-async def extract_image(request: Request):
+async def extract_image(request: Request,language: Literal["auto","en","te","hi"]="auto"):
     # Raw request body avoids multipart temporary files.
     data = bytearray()
     async for chunk in request.stream():
         if len(data) + len(chunk) > LIMIT:
             raise HTTPException(413, "Maximum image size is 5 MiB.")
         data.extend(chunk)
-    result = await run_in_threadpool(recognize, data)
+    result = await run_in_threadpool(recognize, data, language)
     return JSONResponse(result, headers={"Cache-Control":"no-store"})
 
 
@@ -181,7 +186,7 @@ from audio_validator import transcribe, LIMIT as AUDIO_LIMIT, TYPES as AUDIO_TYP
 
 @app.post("/extract/audio", openapi_extra={"requestBody":{"required":True,"content":{
     mime: {"schema":{"type":"string","format":"binary"}} for mime in AUDIO_TYPES}}})
-async def extract_audio(request: Request, x_audio_consent: str = Header(default="")):
+async def extract_audio(request: Request, x_audio_consent: str = Header(default=""), language: Literal["auto","en","te","hi"]="auto"):
     if x_audio_consent.lower() != "true":
         raise HTTPException(403,"Consent is required before transcription.")
     raw=bytearray()
@@ -189,7 +194,7 @@ async def extract_audio(request: Request, x_audio_consent: str = Header(default=
         if len(raw)+len(chunk)>AUDIO_LIMIT:
             raise HTTPException(413,"Maximum audio size is 5 MiB.")
         raw.extend(chunk)
-    preview=await run_in_threadpool(transcribe,bytes(raw),request.headers.get("content-type",""))
+    preview=await run_in_threadpool(transcribe,bytes(raw),request.headers.get("content-type",""),None,language)
     return JSONResponse(preview,headers={"Cache-Control":"no-store"})
 
 

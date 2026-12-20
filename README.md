@@ -84,6 +84,29 @@ $env:VERIFIHIRE_WHISPER = 'C:\Models\whisper-base-en'
 
 Accounts and community reports are stored locally in `.local/accounts.sqlite3`. Set `VH_DATABASE` to override the shared SQLite path. Keep credentials, databases and private recordings out of Git. Only load trusted joblib files.
 
+## Experimental multilingual analysis
+
+Text uses the bundled English and regional models. Hindi, Telugu, mixed scripts and Romanized wording are supported experimentally. See [evaluation, limitations and training commands](docs/MULTILINGUAL.md). Use the report language selector to choose Auto Detect, English, తెలుగు or हिन्दी independently of the interface language.
+
+After the initial setup, run this optional command once in PowerShell to install three OCR packs and multilingual CPU speech models (roughly 750 MB plus dependencies). Stop and restart the app after installation.
+
+```powershell
+.\setup-multilingual.bat
+.\start.bat
+```
+
+Use **Image and audio language** before uploading or the media selector on the classic tabs. Choose the actual spoken language when automatic detection is uncertain. Always correct OCR and transcripts before approval, especially amounts, negatives and code-switching. The default install without the optional media packs retains the English fallback. The local speech models are [Faster-Whisper small](https://huggingface.co/Systran/faster-whisper-small) and [Telugu small CT2](https://huggingface.co/ukta-app/whisper-telugu-ct2). The OCR language files are from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Optional VERIFIHIRE_MULTILINGUAL_WHISPER overrides the default .local/whisper-small directory.
+
+## User and admin sign-in
+
+Choose **User** to create a job-seeker account or sign in to check offers. The **Admin** tab accepts existing administrators only. Selecting a role never grants it.
+
+On a trusted Windows host, run `start.bat` first. Then double-click `setup-admin.bat` once to create a new first administrator. Choose an unused username and type the password twice in the local console. Password input stays hidden. There is no shared password. Use the same `VH_DATABASE` for setup and the app if you override the default. Only trusted operators should have write access to the app and database directories.
+
+Sign out, select **Admin**, then sign in. Use **Moderation** to filter reports, confirm removal and hide a fictional report. Search **Audit log** by username, action or the displayed reference. New entries use a non-secret reference. Old codes are masked on read, but legacy database rows may still contain them. **Check an offer** opens the original dashboard.
+
+API clients can send an optional `role` of `job_seeker` or `admin` to `POST /auth/login`. A role mismatch returns 403 after password verification. Existing clients can omit the field and receive the stored role. Authentication uses local password hashes and random session tokens. No external credentials are required.
+
 ## Demo sequence
 
 1. Register three fictional accounts in different browser sessions. One trusted operator can grant an existing account admin rights from the local console. Replace demo_admin with the actual demo username.

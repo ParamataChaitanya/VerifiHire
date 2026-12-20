@@ -16,6 +16,10 @@
   <div class="kicker"><span></span> LOCAL ACCOUNT</div>
   <h2 id="title">Welcome back</h2>
   <div id="summary">Sign in to review your next offer.</div>
+  <div class="roles" role="group" aria-label="Sign in as">
+   <button type="button" id="role-user" aria-pressed="true">User</button>
+   <button type="button" id="role-admin" aria-pressed="false">Admin</button>
+  </div>
   <label>Username<input id="user" autocomplete="username" required maxlength="32" minlength="3" placeholder="Your username" spellcheck="false" autocapitalize="none"></label>
   <label>Password<div class="field"><input type="password" id="password" required maxlength="128" autocomplete="current-password" placeholder="Your password"><button type="button" id="reveal">Show</button></div></label>
   <label id="repeat" hidden>Confirm password<input id="confirm" type="password" maxlength="128" autocomplete="new-password" placeholder="Repeat password"></label>

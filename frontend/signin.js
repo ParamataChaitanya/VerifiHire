@@ -9,7 +9,7 @@ export default function({parentElement:root,data,setTriggerValue}){
  for(const b of root.querySelectorAll('[data-info]'))b.onclick=()=>show(b.dataset.info);
  $('#close').onclick=()=>dlg.close();
  const form=$('#account'),pass=$('#password'),confirm=$('#confirm'),submit=$('#submit');
- function label(){submit.textContent=form.reg?'Create account →':'Sign in →'}
+ function label(){submit.textContent=form.admin?'Sign in as admin →':form.reg?'Create account →':'Sign in →'}
  function toggle(){
   if(submit.disabled)return;
   form.reg=!form.reg;
@@ -23,12 +23,26 @@ export default function({parentElement:root,data,setTriggerValue}){
   $('#join').textContent=$('#toggle').textContent=form.reg?'Sign in':'Create account';
   $('#error').textContent='';label();$('#user').focus()
  }
+ function selectRole(admin){
+  if(submit.disabled || !!form.admin===admin)return;
+  if(form.reg)toggle();
+  form.admin=admin;
+  $('#role-admin').setAttribute('aria-pressed',String(admin));
+  $('#role-user').setAttribute('aria-pressed',String(!admin));
+  $('#title').textContent=admin?'Admin sign-in':'Welcome back';
+  $('#summary').textContent=admin?'Manage community reports and review account activity.':'Sign in to review your next offer.';
+  $('.switch').hidden=$('#join').hidden=admin;
+  $('#error').textContent='';pass.value=confirm.value='';pass.type='password';
+  $('#reveal').textContent='Show';label();$('#user').focus();
+ }
+ $('#role-user').onclick=()=>selectRole(false);
+ $('#role-admin').onclick=()=>selectRole(true);
  $('#join').onclick=$('#toggle').onclick=toggle;
  $('#reveal').onclick=()=>{pass.type=pass.type==='password'?'text':'password';$('#reveal').textContent=pass.type==='password'?'Show':'Hide'};
  form.onsubmit=e=>{
   e.preventDefault();if(submit.disabled)return;
   form.pending=crypto.randomUUID();submit.disabled=true;submit.textContent='Checking…';
-  setTriggerValue('submit',{mode:form.reg?'register':'login',id:form.pending,username:$('#user').value,password:pass.value,confirm:confirm.value});
+  setTriggerValue('submit',{role:form.admin?'admin':'job_seeker',mode:form.reg?'register':'login',id:form.pending,username:$('#user').value,password:pass.value,confirm:confirm.value});
   pass.value=confirm.value='';
  };
  if(data.error&&data.id===form.pending){$('#error').textContent=data.error;submit.disabled=false;label();pass.focus()}

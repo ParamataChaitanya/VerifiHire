@@ -38,3 +38,7 @@
 .hero h1{text-wrap:balance}
 .hero p{text-wrap:pretty}
 @media(max-width:600px){.hero p{padding-inline:12px}}
+
+.st-key-moderator{position:relative;z-index:1;width:min(100%,980px);margin:auto;padding:clamp(12px,3vw,32px);border:1px solid #9dbfff38;border-radius:24px;background:#071328de}
+.st-key-moderator [data-testid="stMetric"]{background:#10244b;border-radius:14px}
+.st-key-moderator [data-testid="stText"]{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -67,16 +67,29 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
     t = " ".join(text.lower().replace("’", "'").split())
     if not re.search(r"\w", t) and not website:
         raise ValueError("Supply offer text or a website.")
+    import indic
+    language=indic.detect(text)
+    regional=indic.supported(language)
     hits, warnings = {}, []
+
 
     def flag(key):
         weight, reason, action = cfg["rules"][key]
         if weight > 0:
             hits[key] = dict(id=key, weight=weight, description=reason, action=action)
 
+    if regional:
+        for key in sorted(indic.signals(text,cfg["monthly_inr"])):
+            flag(key)
+        warnings.append("Experimental multilingual estimate. Regional examples are synthetic. Review the original wording.")
+    elif language=="unknown" and t:
+        warnings.append("Input language uncertain. Check the original wording.")
+
     # Check individual clauses so a denial cannot suppress a later demand.
-    for clause in re.split(r"[.!?;]|\b(?:but|however)\b", t):
+    for clause in re.split(r"[.!?;।]|\b(?:but|however)\b", t):
         clause = re.sub(r"\bno (?:prior )?experience(?: required)?", "", clause)
+        if regional and indic.negated(clause):
+            continue
         if re.search(r"\b(?:never|no|not|don't|won't|avoid|beware|without)\b", clause):
             continue
         if not re.search(r"\b(?:direct deposit|we pay|we will pay)\b", clause) and re.search(r"\b(?:pay|send|transfer|submit|remit)\b.{0,45}\b(?:fees?|deposit|payment|advance)\b|\b(?:registration|processing|training|application|security) (?:fees?|deposit)\s+(?:is )?(?:mandatory|required|payable)|\bpay\s*(?:rs|inr|₹|[$])\s*\d+.{0,40}\b(?:confirm|reserve|secure|register|join)\b", clause):
@@ -122,9 +135,16 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
     if not checks:
         warnings.append("No live verification performed.")
     probability, terms = None, []
-    if use_model and len(t.split()) >= 5:
+    cutoff = 0.5 if regional else 1
+    if use_model and len(t.split()) >= (3 if regional else 5) and not (
+            language=="unknown" and any(ord(c)>127 and c.isalpha() for c in t)):
+
         try:
-            probability, terms = predict(text)
+            if regional:
+                probability, terms = indic.predict(text)
+            else:
+                probability, terms = predict(text)
+                cutoff=load_model()[3]
         except Exception as error:
             warnings.append(f"Model unavailable ({type(error).__name__}).")
     if probability is None:
@@ -132,12 +152,12 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
     points = min(100, sum(h["weight"] for h in hits.values()))
     score, level, conflict = fuse(points, probability, bool({"payment","malicious_url"} & hits.keys()), cfg)
     # Preserve the review threshold even when the weighted average dilutes a signal.
-    if probability is not None and use_model and configured() and (probability >= load_model()[3] or points >= cfg["medium"]) and score < cfg["medium"]:
+    if probability is not None and use_model and configured() and (probability >= cutoff or points >= cfg["medium"]) and score < cfg["medium"]:
         score, level = cfg["medium"], "Medium"
         warnings.append("A model or rule threshold was reached. Review manually.")
     if conflict:
         warnings.append("Model and rules disagree. Review the offer manually.")
-    if input_type != "link" and len(t.split()) < 5 and not hits.keys() - {"vague","missing_company"} and probability is None:
+    if input_type != "link" and (len(t.split()) < 5 or language=="unknown") and not hits.keys() - {"vague","missing_company"} and probability is None:
         level, score = "Insufficient evidence", None
         warnings.append("Provide the full offer before drawing conclusions.")
     flags = sorted(hits.values(), key=lambda h: -h["weight"])
@@ -145,7 +165,7 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
     if probability is not None:
         reasons += f" The model estimate was {probability:.0%} before combining signals."
     estimate_data = None
-    if probability is not None:
+    if probability is not None and not regional:
         try:
             from phase_model import estimate
             estimate_data=estimate(t)
@@ -154,7 +174,7 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
     # Exact two-player interventional SHAP for the final action score.
     # Missing rules = 0 points. Missing text evidence = zero model signal
     # in hybrid mode, preserving the same blend and all policy overrides.
-    cutoff=load_model()[3] if probability is not None and configured() else 1
+
     def value(with_text,with_rules):
         p=(probability if with_text else 0.) if probability is not None else None
         r=points if with_rules else 0
@@ -168,7 +188,7 @@ def analyze(text, *, company="", email="", website="", monthly_inr=None,
         explanation_shap={"model":(a+score-b)/2,"rules":(b+score-a)/2}
     if input_type=="link" and not t:
         warnings.append("URL signals only. A low score does not establish safety.")
-    return dict(shap_points=explanation_shap,calibrated=estimate_data,
+    return dict(detected_language=language, model_family=("multilingual" if regional else "english") if probability is not None else "rules",shap_points=explanation_shap,calibrated=estimate_data,
                 reporting_links=["https://cybercrime.gov.in/Webform/Index.aspx","https://cybercrime.gov.in/Webform/cyber_suspect.aspx"],
                 input_type=input_type, risk_score=score, risk_level=level,
                 rule_score=points, ml_probability=probability, top_terms=terms,

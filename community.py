@@ -53,7 +53,7 @@ def community(user,t):
                 st.write(t("Moderation","నిర్వహణ","समीक्षा"))
                 for r in security.action(user,"moderate"):
                     st.text(f"{r['domain']} · {names[r['category']]} · {r['votes']}")
-                    if st.button(t("Hide","దాచు","छिपाएँ"),key="hide"+r["id"]):
+                    if st.button(t("Hide","దాచు","छिपाएँ"),key="hide"+security.report_ref(r["id"])):
                         change("hide",code=r["id"])
                         st.rerun()
                 st.write(t("Audit log","ఆడిట్ చరిత్ర","ऑडिट लॉग"))

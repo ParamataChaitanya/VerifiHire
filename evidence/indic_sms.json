@@ -1,0 +1,129 @@
+{
+  "url": "https://huggingface.co/datasets/Ridham115/indian-scam-sms-synthetic-audited/resolve/main/data/synthetic_audited.csv",
+  "sha256": "45bde5f156a1a42698bab209e32bcd41b3639013d772f644cc3208ed39fb61e2",
+  "rows": 1580,
+  "jobs": 210,
+  "duplicate_text": 0,
+  "missing": 0,
+  "all_labels": {
+    "safe": 783,
+    "scam": 797
+  },
+  "job_labels": {
+    "safe": 98,
+    "scam": 112
+  },
+  "audit_actions": {
+    "unreviewed": 185,
+    "keep": 21,
+    "flip": 4
+  },
+  "results": {
+    "te_en": {
+      "review": {
+        "n": 12,
+        "matrix": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "accuracy": 0.41667,
+        "precision": 0.5,
+        "recall": 0.57143,
+        "f1": 0.53333,
+        "fpr": 0.8,
+        "fnr": 0.42857
+      },
+      "routing": {
+        "en": 1,
+        "te_latn+en": 11
+      },
+      "abstained": 0
+    },
+    "hinglish": {
+      "review": {
+        "n": 88,
+        "matrix": [
+          [
+            35,
+            6
+          ],
+          [
+            11,
+            36
+          ]
+        ],
+        "accuracy": 0.80682,
+        "precision": 0.85714,
+        "recall": 0.76596,
+        "f1": 0.80899,
+        "fpr": 0.14634,
+        "fnr": 0.23404
+      },
+      "routing": {
+        "hi_latn": 7,
+        "hi_latn+en": 48,
+        "en": 32,
+        "unknown": 1
+      },
+      "abstained": 0
+    },
+    "en": {
+      "review": {
+        "n": 38,
+        "matrix": [
+          [
+            12,
+            5
+          ],
+          [
+            1,
+            20
+          ]
+        ],
+        "accuracy": 0.84211,
+        "precision": 0.8,
+        "recall": 0.95238,
+        "f1": 0.86957,
+        "fpr": 0.29412,
+        "fnr": 0.04762
+      },
+      "routing": {
+        "en": 38
+      },
+      "abstained": 0
+    },
+    "hi": {
+      "review": {
+        "n": 21,
+        "matrix": [
+          [
+            10,
+            1
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "accuracy": 0.90476,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "fpr": 0.09091,
+        "fnr": 0.1
+      },
+      "routing": {
+        "hi+en": 12,
+        "hi": 8,
+        "unknown": 1
+      },
+      "abstained": 1
+    }
+  }
+}

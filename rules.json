@@ -4,6 +4,11 @@
   "ml_weight": 0.55,
   "monthly_inr": 150000,
   "rules": {
+    "guarantee": [
+      18,
+      "The offer promises selection or employment.",
+      "Confirm the selection process through the employer’s official careers page."
+    ],
     "payment": [
       65,
       "An upfront payment appears to be required.",
@@ -46,7 +51,7 @@
     ],
     "pay": [
       14,
-      "The stated monthly internship stipend exceeds the configured INR threshold.",
+      "The stated monthly amount exceeds the configured INR threshold.",
       "Confirm the amount, currency and pay period in writing."
     ],
     "spelling": [

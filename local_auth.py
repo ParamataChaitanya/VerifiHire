@@ -14,6 +14,12 @@ HASH = PasswordHasher()
 INVALID = "Incorrect username or password."
 
 
+def ensure_accounts(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS accounts(
+            username TEXT PRIMARY KEY, digest TEXT NOT NULL,
+            failures INTEGER DEFAULT 0, retry REAL DEFAULT 0)""")
+
+
 def authenticate(action):
     name = action.get("username","").strip().lower()
     password = action.get("password","")
@@ -26,9 +32,7 @@ def authenticate(action):
         return None,"Passwords do not match."
     DB.parent.mkdir(exist_ok=True,mode=0o700)
     with closing(sqlite3.connect(DB,timeout=4)) as db, db:
-        db.execute("""CREATE TABLE IF NOT EXISTS accounts(
-            username TEXT PRIMARY KEY, digest TEXT NOT NULL,
-            failures INTEGER DEFAULT 0, retry REAL DEFAULT 0)""")
+        ensure_accounts(db)
         if signup:
             try:
                 db.execute("INSERT INTO accounts(username,digest) VALUES (?,?)",(name,HASH.hash(password)))
@@ -51,6 +55,27 @@ def authenticate(action):
             return None,INVALID
         db.execute("UPDATE accounts SET failures=0,retry=0 WHERE username=?",(name,))
         return name,None
+
+
+def dashboard_login(data):
+    import security
+    from fastapi import HTTPException
+    security.limit("dashboard-login",20)
+    if not isinstance(data,dict) or any(not isinstance(data.get(k,""),str) for k in ("username","password","confirm")):
+        return None,INVALID
+    requested=data.get("role","job_seeker")
+    signup=data.get("mode")=="register"
+    if requested not in ("job_seeker","admin") or data.get("mode") not in ("register","login"):
+        return None,INVALID
+    if signup and requested!="job_seeker":
+        raise HTTPException(403,"Admin registration is disabled.")
+    user,error=authenticate(data)
+    if user:
+        with security.transaction() as db:
+            if security.role(db,user)!=requested:
+                raise HTTPException(403,"Choose the correct sign-in role.")
+            security.audit(db,user,"Dashboard registration" if signup else "Dashboard login")
+    return user,error
 
 
 def require_local():
@@ -76,20 +101,16 @@ def require_local():
         try:
             import security
             from fastapi import HTTPException
-            security.limit("dashboard-login",20)
-            user,error=authenticate(event.submit)
-            if user:
-                with security.transaction() as db:
-                    security.role(db,user)
-                    security.audit(db,user,"Dashboard "+("registration" if event.submit.get("mode")=="register" else "login"))
-        except HTTPException:
-            user,error=None,"Too many attempts. Try again in one minute."
+            user,error=dashboard_login(event.submit)
+        except HTTPException as exc:
+            user,error=None,f"{exc.status_code} · {exc.detail}"
         except (sqlite3.Error,OSError,ValueError,TypeError,AttributeError):
             user,error=None,"Local accounts unavailable. Check folder permissions."
         if user:
             st.session_state.clear()
             st.session_state["_local_user"]=user
+            st.session_state["_admin_session"]=event.submit.get("role")=="admin"
         else:
-            st.session_state["_reply"]={"error":error,"id":event.submit.get("id")}
+            st.session_state["_reply"]={"error":error,"id":event.submit.get("id") if isinstance(event.submit,dict) else None}
         st.rerun()
     st.stop()

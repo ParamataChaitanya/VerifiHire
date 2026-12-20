@@ -10,6 +10,7 @@ import local_auth
 class Login(BaseModel):
     model_config=ConfigDict(extra="forbid")
     username:str=Field(min_length=3,max_length=32)
+    role:Literal["job_seeker","admin"] | None = None
     password:str=Field(min_length=12,max_length=128)
 
 class NewReport(BaseModel):
@@ -47,7 +48,7 @@ def install(app):
     def login(data:Login):
         user,_=local_auth.authenticate(data.model_dump())
         if not user:raise HTTPException(401,"Invalid credentials or temporarily locked.")
-        return sec.login(user)
+        return sec.login(user,data.role)
 
     @app.post("/auth/logout")
     def logout(request:Request):

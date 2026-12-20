@@ -48,3 +48,9 @@ footer{padding:32px 0}
 @media(max-width:950px){.shell{width:92%}nav{gap:8px;font-size:14px}section{width:48%}form{width:49%}}
 @media(max-width:760px){nav{display:none}.mobile{display:flex;justify-content:center;font-size:14px;padding-bottom:20px}header{padding:22px 0}.login{padding:8px 17px}.vh-intro{flex-direction:column;justify-content:center;gap:26px;padding:18px 0 32px}section{width:100%;text-align:center}#orb{width:310px;left:-12%;opacity:.26}.pill,section p{display:none}h1{font-size:clamp(22px,6vw,32px);margin:0;line-height:1.3}form{width:min(100%,430px)}footer{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 6px}}
 @media(prefers-reduced-motion:reduce){#orb{animation:none;transition:none}}
+
+.roles{display:flex;gap:4px;margin:18px 0 12px;padding:4px;border:1px solid #7893c84d;border-radius:14px;background:#040d20}
+.roles button{flex:1;border-radius:10px;padding:10px 4px;font-weight:600;color:#bed0ee}
+.roles button[aria-pressed=true]{background:linear-gradient(120deg,#163e87,#2259b8);color:white;box-shadow:inset 0 0 0 1px #71adff65}
+.roles button:focus-visible{outline:2px solid #9edbff;outline-offset:2px}
+.switch[hidden],#join[hidden]{display:none}

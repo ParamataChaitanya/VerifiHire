@@ -71,7 +71,7 @@ export default function(component) {
      area.value=[u.draft,text].filter(Boolean).join('\n\n');note('Document added as editable text.');update();
     }catch{if(u.file===f)block('Choose a UTF-8 text file.')}
    }else if(kind==='image')extract();
-   else {note('English recording · up to 3 minutes. No live microphone recording.');update()}
+   else {note('Audio · auto-detect when multilingual weights are installed · up to 3 minutes. No live microphone recording.');update()}
   }
   function choose(kind){
    const pick=document.createElement('input');pick.type='file';pick.accept=accept[kind];
